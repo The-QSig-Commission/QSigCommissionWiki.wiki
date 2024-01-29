@@ -16,6 +16,7 @@ With Grover's algorithm we can obtain a better result. We proceed as follows:
 
   ![Boosted amplitude representation](https://miro.medium.com/v2/resize:fit:4800/format:webp/1*Su18Q2QI9hQ_mQvI_BtsFA.png)
 
+In general, we can search much faster than classically using Grover's search.
 
 ## More in detail
 
