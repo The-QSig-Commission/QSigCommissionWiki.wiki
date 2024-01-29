@@ -54,7 +54,7 @@ Having applied this reflection, we now get the $| register \rangle$ state in the
 
 Notice that if you apply these steps many times, you could 'overshoot', that is, you get closer and closer to $| good \rangle$ until ultimately you pass it. At this stage, the more you apply the steps the farther you get. The process is cyclical, as you are effectively 'walking around the circle':
 
-![Probability of hitting the result using Grover's search]https://learn.microsoft.com/en-us/azure/quantum/media/success-probability-grovers.png)
+![Probability of hitting the result using Grover's search](https://learn.microsoft.com/en-us/azure/quantum/media/success-probability-grovers.png)
 
 So, estimating the number of optimal steps is fundamental to run Grover effectively. We redirect you [here](https://learn.microsoft.com/en-us/azure/quantum/concepts-grovers) for a more in-depth description about how these estimates are drawn.
 
