@@ -78,6 +78,7 @@ Essentially, it has been proven in [2] that collision-resistant chameleon hash f
 
 
 ## External resources
-3. https://eprint.iacr.org/2020/107
-https://en.wikipedia.org/wiki/Hash_function
-https://en.wikipedia.org/wiki/Preimage_attack
+1. [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function)
+2. [Wikipedia: Preimage attack](https://en.wikipedia.org/wiki/Preimage_attack)
+3. [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
+Quantum/Classical Authentication](https://eprint.iacr.org/2020/107)
