@@ -3,9 +3,9 @@ The purpose of this page is to give a cursory understanding of how any classical
 
 ## Setting the stage
 
-Denote with $\mathbb{Z}_2$ the states a bit can be in - 0 or 1. A (classical) function from bitstrings of length $m$ to bitstrings of length $n$ has then type:
+Denote with $\mathbb{Z}_2$ the states a bit can be in - 0 or 1. A classical function $f$ from bitstrings of length $m$ to bitstrings of length $n$ has type:
 
-$$\mathbb{Z}_2^m \to \mathbb{Z}_2^n$$
+$$f: \mathbb{Z}_2^m \to \mathbb{Z}_2^n$$
 
 How do we implement this function in a quantum circuit? There are two problems at hand here:
 
