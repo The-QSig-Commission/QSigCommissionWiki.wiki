@@ -1,3 +1,8 @@
+The purpose of this page is to give a cursory understanding of how any classical function can be implemented in a quantum computer.
+
+
+## Setting the stage
+
 Denote with $\mathbb{Z}_2$ the states a bit can be in - 0 or 1. A (classical) function from bitstrings of length $m$ to bitstrings of length $n$ has then type:
 
 $$\mathbb{Z}_2^m \to \mathbb{Z}_2^n$$
@@ -6,6 +11,7 @@ How do we implement this function in a quantum circuit? There are two problems a
 
 1. Any classical function can be classically implemented by using only NAND gates. So if we have a way to implement NAND in a quantum computer, we're done.
 2. Quantum computing is reversible, so every classical function $f$ must be implemented as a unitary matrix $U_f$.
+
 
 ### Addressing point 2
 
@@ -17,6 +23,7 @@ Moreover, since we're moving from the discreteness of $\mathbb{Z}_2$ to the cont
 $$\sum_{b_i \in \mathbb{Z}\_2}| b_0, \dots, b_{m-1}, \underbrace{0, \dots, 0}\_{n} \rangle \mapsto \sum_{b_i \in \mathbb{Z}\_2} | b_0, \dots, b_{m-1}, f(b_0, \dots, b_{m-1}) \rangle$$
 
 That is, we split the input into a registry of $m$ bits concatenated with a registry of $n$ bits. We require that if set the bits of the second registry to $0$, and the first registry to a superposition of all possible inputs, then this gets mapped to a superposition where the second registry has been filled with the output related to the corresponding input.
+
 
 ### Addressing point 1
 
@@ -39,9 +46,11 @@ We can compose these two gates by first applying Toffoly and then a X Pauli matr
 
 From this implementing any classical $f$ is then just a tedious matter of writing it in terms of parallel and sequential compositions of NAND gates, and then applying the definitions.
 
+
 ## Complexity considerations
 
 Whereas the X gate is cheap, the Toffoli gate is expensive to compute. Hence, even if what has been written above provides a universal solution to implement any classical function in a quantum circuit, it is by far not the computationally cheapest one. A bespoke implementation tailored around a particular $f$ will almost certainly lead to better results in terms of computational resources used.
+
 
 ## External resources
 
