@@ -31,7 +31,7 @@ Again, we can do better by following this protocol:
 3. The value $y$ is classical, and can be copied around. Bob broadcasts it to any interested parties, which observe it.
 4. At this point, Bob receives a message $m$ to sign. 
 5. Bob searches for a preimage of $y$ in the form $m || r$, where $||$ represents string concatenation and $r$ represents some random bits. Effectively, Bob is searching for the 'right' random bits to append to $m$ to produce the hash $y$.
-6. In the quantum world, this search is implemented by using [[Grover Search Algorithm]].
+6. In the quantum world, this search is implemented by using [[Grover search Algorithm]].
 7. Bob then measures the result and reads the string $m || r$. In doing so, he destroys the state stored at point 2, and cannot use it again to sign another message.
 8. Bob broadcasts the triple $(m,r,y)$ which is the signature of the message $m$. This signature can now be classically verified.
 
@@ -45,12 +45,12 @@ Most notably, all parties involved in this setup with the exception of Bob only 
 What we did in the last section amounts to implementing a quantum version of a [[chameleon hash function | Hash Function#Chameleon Hash Functions]]. Since [[chameleon hash functions can be built from collision-resistant equivocal hash functions | Hash Function#Conenctions between chameleon and equivocal hashing]], we can give a different version of the same scheme, which is easier to build. We can use this version as primitive to then build the scheme showcased above.
 
 1. Bob fixes a hash function and a predicate $Q$ on its domain. A valid predicate can be, for instance, 'the first byte of the string to be hashed is 0'.
-2. Bob computes some hash value[] $y$ before receiving a message to sign.
+2. Bob computes some [[hash value | Hash function]] $y$ before receiving a message to sign.
 3. In doing so, Bob stores a quantum state that is the superposition of all the possible preimages hashing to the value $y$.
 4. The value $y$ is classical, and can be copied around. Bob broadcasts it to any interested parties, which observe it.
 5. At this point, Bob receives a truth value (true or false).
 6. If Bob receives true, he searches for a preimage of $y$ that satisfies the predicate P.Otherwise, he searches for a preimage that does not satisfy the predicate P. In our example, he may search for a preimage of $y$ which either has or has not its first bit equal to 0.
-7. In the quantum world, this search is again implemented by using Grover's algorithm [].
+7. In the quantum world, this search is again implemented by using [[Grover search algorithm]].
 8.  Bob then measures the result and obtains one of such preimage strings, $x$. In doing so, he destroys the state stored in point 3, and cannot use it again to sign another message.
 9.  Bob broadcasts the couple $(x,y)$.
 
