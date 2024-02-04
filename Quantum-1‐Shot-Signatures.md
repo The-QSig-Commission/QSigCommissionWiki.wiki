@@ -42,7 +42,7 @@ Most notably, all parties involved in this setup with the exception of Bob only 
 
 ### Quantum world, smarter approach
 
-What we did in the last section amounts to implementing a quantum version of a [[chameleon hash function | Chameleon Hash Function]]. Since chameleon hash functions can be built from collision-resistant equivocal hash functions [], we can give a different version of the same scheme, which is easier to build. We can use this version as primitive to then build the scheme showcased above.
+What we did in the last section amounts to implementing a quantum version of a [[chameleon hash function | Hash Function#Chameleon Hash Function]]. Since chameleon hash functions can be built from collision-resistant equivocal hash functions [], we can give a different version of the same scheme, which is easier to build. We can use this version as primitive to then build the scheme showcased above.
 
 1. Bob fixes a hash function and a predicate $Q$ on its domain. A valid predicate can be, for instance, 'the first byte of the string to be hashed is 0'.
 2. Bob computes some hash value[] $y$ before receiving a message to sign.
