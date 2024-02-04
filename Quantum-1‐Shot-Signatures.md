@@ -61,6 +61,9 @@ The rough idea of how to use this scheme to get to the one in the [previous sect
 
 Now we give a more detailed explanation of how the scheme works. We will be implementing the scheme detailed in [the previous section](#quantum-world-smarter-approach).
 
+
+### Preliminary details
+
 Fist of all, for practical reasons, it is easier to work with functions that do not accept hashes of arbitrary lenght, but are capped. So we need a hash function:
 
 $$\bigsqcup_{i \leq n} \mathbb{Z}_2^i \xrightarrow{h} \mathbb{Z}_2^d$$
@@ -71,18 +74,58 @@ $$\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^d$$
 
 We require this function to be entirely classical.
 
-We now we prepare the state:
+
+### Preparing the state
+
+This section exemplifies points 2 and 3 of the [scheme above](#quantum-world-smarter-approach). 
+
+Having fixed $h$, we now we prepare the state:
 
 $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x,\underbrace{0, \dots, 0}_{d} \rangle = \frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x \rangle |\underbrace{0, \dots, 0}_{d} \rangle$$
 
 That is a uniform superposition of all the elements in $\mathbb{Z}^n_2$ plus some $d$ extra zeroes. 
 
-To this state, we apply the [[unitary corresponding to $h$|Quantum implementation of classical functions]], $U_f$. We get:
+To this state, we apply the [[unitary corresponding|Quantum implementation of classical functions]] to $h$, $U_f$. We get:
 
 $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x\rangle |h(x) \rangle$$
 
 Measuring on the second registry, this state becomes:
 
-$$\frac{1}{\sqrt{P}} \sum_{x \in P}|x\rangle |y \rangle$$
+$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$$
 
-Where $P$ is the set of the preimages of $P$. This is where the choice of $h$ becomes important.
+Where $P$ is the set of the preimages of $P$.
+
+
+### Running grover
+
+This section implements point 6 of the [scheme above](#quantum-world-smarter-approach). We assumme that Bob fixed some predicate $Q$ and now receives a bit representing the truth value of the predicate.
+
+This is where the choice of the function $h$ becomes important. Up to now, $h$ could be pretty much any function. Indeed, everything we wrote would work also by picking functions $h$ that aren't cryptographically secure (with the obvious consequence of obtaining a very weak cryptographic scheme, obviously). But now we want to run Gover on the set of preimages of $h$ that hash to $y$. 
+
+By looking at the definition of [[Grover search algorithm]], we notice that to perform the search we need to build two oracles. Indeed, we can recast the state
+
+$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$$
+
+as follows:
+
+$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
+\sqrt{\frac{P_0}{P}} \left(
+    \sqrt{\frac{1}{P_0}} \sum_{P(x)=0}|x\rangle |y \rangle 
+\right) 
++ 
+\sqrt{\frac{P_1}{P}} \left(
+    \sqrt{\frac{1}{P_1}} \sum_{P(x)=1}|x\rangle |y \rangle
+\right)$$
+
+Where $P_0$ are the preimages in $P$ that do not satisfy the predicate $Q$, whereas $P_1$ are the ones that do. 
+
+Clearly we have $P_0 \sqcup P_1 =P$. Furthermore, we may suppose (see the original paper for details, sec. 2.3[] ) that $P_0$ and $P_1$ are partitions of roughly the same size, that is, $P_{0,1} \sim \frac{P}{2}$. Hence,
+
+$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
+\frac{1}{\sqrt{2}} \left(
+    \sqrt{\frac{1}{P_0}} \sum_{P(x)=0}|x\rangle |y \rangle 
+\right) 
++ 
+\frac{1}{\sqrt{2}} \left(
+    \sqrt{\frac{1}{P_1}} \sum_{P(x)=1}|x\rangle |y \rangle
+\right)$$
