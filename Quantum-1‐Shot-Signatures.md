@@ -31,7 +31,7 @@ Again, we can do better by following this protocol:
 3. The value $y$ is classical, and can be copied around. Bob broadcasts it to any interested parties, which observe it.
 4. At this point, Bob receives a message $m$ to sign. 
 5. Bob searches for a preimage of $y$ in the form $m || r$, where $||$ represents string concatenation and $r$ represents some random bits. Effectively, Bob is searching for the 'right' random bits to append to $m$ to produce the hash $y$.
-6. In the quantum world, this search is implemented by using [[Grover search Algorithm]].
+6. In the quantum world, this search is implemented by using [[Grover search algorithm]].
 7. Bob then measures the result and reads the string $m || r$. In doing so, he destroys the state stored at point 2, and cannot use it again to sign another message.
 8. Bob broadcasts the triple $(m,r,y)$ which is the signature of the message $m$. This signature can now be classically verified.
 
@@ -69,13 +69,15 @@ Where $d$ is the target length of our hashes. Since we can represent a string of
 
 $$\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^d$$
 
-We require this function to be entirely classical. As we detailed in [], it is possible to get a unitary $U_h$ that implements $h$ in the quantum world. Notably, whereas $h$ only acts on classical values, $U_h$ is defined also on superpositions.
+We require this function to be entirely classical.
 
-Now we prepare the state:
+We now we prepare the state:
 
 $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x,\underbrace{0, \dots, 0}_{d} \rangle = \frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x \rangle |\underbrace{0, \dots, 0}_{d} \rangle$$
 
-That is a uniform superposition of all the elements in $\mathbb{Z}^n_2$ plus some $d$ extra zeroes. Applying $U_f$, we get:
+That is a uniform superposition of all the elements in $\mathbb{Z}^n_2$ plus some $d$ extra zeroes. 
+
+To this state, we apply the [[unitary corresponding to $h$|Quantum implementation of classical functions]], $U_f$. We get:
 
 $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x\rangle |h(x) \rangle$$
 
