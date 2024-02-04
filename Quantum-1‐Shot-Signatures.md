@@ -110,11 +110,11 @@ as follows:
 
 $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
 \sqrt{\frac{|P_0|}{|P|}} \left(
-    \frac{1}{\sqrt{|P_0|}} \sum_{P(x)=0}|x\rangle |y \rangle 
+    \frac{1}{\sqrt{|P_0|}} \sum_{Q(x)=0}|x\rangle |y \rangle 
 \right) 
 + 
 \sqrt{\frac{|P_1|}{|P|}} \left(
-    \frac{1}{\sqrt{|P_1|}} \sum_{P(x)=1}|x\rangle |y \rangle
+    \frac{1}{\sqrt{|P_1|}} \sum_{Q(x)=1}|x\rangle |y \rangle
 \right)$$
 
 Where $P_0$ are the preimages in $P$ that do not satisfy the predicate $Q$, whereas $P_1$ are the ones that do. 
@@ -123,9 +123,9 @@ Clearly we have $P_0 \sqcup P_1 =P$. Furthermore, we may suppose (see the origin
 
 $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
 \frac{1}{\sqrt{2}} \left(
-    \sqrt{\frac{2}{|P|}} \sum_{P(x)=0}|x\rangle |y \rangle 
+    \sqrt{\frac{2}{|P|}} \sum_{Q(x)=0}|x\rangle |y \rangle 
 \right) 
 + 
 \frac{1}{\sqrt{2}} \left(
-    \sqrt{\frac{2}{|P|}} \sum_{P(x)=1}|x\rangle |y \rangle
+    \sqrt{\frac{2}{|P|}} \sum_{Q(x)=1}|x\rangle |y \rangle
 \right)$$
