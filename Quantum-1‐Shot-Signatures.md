@@ -85,7 +85,7 @@ $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x,\underbrace{0,
 
 That is a uniform superposition of all the elements in $\mathbb{Z}^n_2$ plus some $d$ extra zeroes. 
 
-To this state, we apply the [[unitary corresponding|Quantum implementation of classical functions]] to $h$, $U_f$. We get:
+To this state, we apply the [[unitary corresponding|Quantum implementation of classical functions]] to $h$, $U_h$. We get:
 
 $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x\rangle |h(x) \rangle$$
 
