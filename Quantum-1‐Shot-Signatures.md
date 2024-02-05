@@ -128,7 +128,7 @@ $$\frac{1}{\sqrt{|Y|}} \sum_{x \in Y}|x\rangle |y \rangle =
 \right)$$
 
 Running [[Grover search algorithm]] will boost the amplitude of one of these two components and reduce the amplitude of the other. This means boosting the probability of getting a preimage satisfying our predicate requirements at measurement time.
-By looking at the definition of Grover's algoruthm, we notice that to perform the search we need to build two oracles.
+By looking at the definition of Grover's algorithm, we notice that to perform the search we need to build two oracles.
 
 
 #### Choosing the right hash function
