@@ -2,7 +2,7 @@
 
 ## What is the QSig Commission?
 
-The QSig Commission is an informally organized group of academic and industry researchers which is working on Quantum 1-Shot Signatures (Q1Ss).
+The QSig Commission is an informally organized group of academic and industry researchers which is working on [[Quantum 1-Shot Signatures]] (Q1Ss).
 Our interests are the following:
 
 - Solve some theoretical problems in the Q1S research, such as if non-collapsing, collision resistant hash functions exist;
