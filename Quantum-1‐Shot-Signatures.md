@@ -81,7 +81,7 @@ This section exemplifies points 2 and 3 of the [scheme above](#quantum-world-sma
 
 Having fixed $h$, we now we prepare the state:
 
-$$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x,\underbrace{0, \dots, 0}_{d} \rangle = \frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x \rangle |\underbrace{0, \dots, 0}_{d} \rangle$$
+$$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x,\underbrace{0, \dots, 0}\_{d} \rangle = \frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x \rangle |\underbrace{0, \dots, 0}_{d} \rangle$$
 
 That is a uniform superposition of all the elements in $\mathbb{Z}^n_2$ plus some $d$ extra zeroes. 
 
