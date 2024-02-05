@@ -89,7 +89,7 @@ To this state, we apply the [[unitary corresponding|Quantum implementation of cl
 
 $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x\rangle |h(x) \rangle$$
 
-Measuring on the second registry, this state becomes:
+Measuring on the second registry, this state collapses to the superposition:
 
 $$\frac{1}{\sqrt{|Y|}} \sum_{x \in Y}|x\rangle |y \rangle$$
 
