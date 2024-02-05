@@ -100,13 +100,9 @@ Where $P$ is the set of the preimages of $P$.
 
 This section implements point 6 of the [scheme above](#quantum-world-smarter-approach). We assumme that Bob fixed some predicate $Q$ and now receives a bit representing the truth value of the predicate.
 
-This is where the choice of the function $h$ becomes important. Up to now, $h$ could be pretty much any function. Indeed, everything we wrote would work also by picking functions $h$ that aren't cryptographically secure (with the obvious consequence of obtaining a very weak cryptographic scheme, obviously). But now we want to run Gover on the set of preimages of $h$ that hash to $y$. 
+Now, Bob wants to run Gover on the set of preimages of $h$ that hash to $y$, to search for those that satisfy or dissatisfy the predicate.
 
-By looking at the definition of [[Grover search algorithm]], we notice that to perform the search we need to build two oracles. Indeed, we can recast the state
-
-$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$$
-
-as follows:
+First of all, we can recast our state as follows:
 
 $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
 \sqrt{\frac{|P_0|}{|P|}} \left(
@@ -131,6 +127,23 @@ $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle =
     \sqrt{\frac{2}{|P|}} \sum_{Q(x)=1}|x\rangle |y \rangle
 \right)$$
 
+Running [[Grover search algorithm]] will boost the amplitude of one of these two components and reduce the amplitude of the other. This means boosting the probability of getting a preimage satisfying our predicate requirements at measurement time.
+By looking at the definition of Grover's algoruthm, we notice that to perform the search we need to build two oracles.
+
+This is where the choice of the function $h$ becomes important. Up to now, $h$ could be pretty much any function. Indeed, everything we wrote would work also by picking functions $h$ that aren't cryptographically secure (with the obvious consequence of obtaining a very weak cryptographic scheme, obviously). But now, we need something more:
+
+   1. Supposing that we want only the preimages $x$ such that $Q(x) = 1$, we need to reflect the state $\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$ around 
+    the axis $\frac{1}{\sqrt{2}} \left(
+    \sqrt{\frac{2}{|P|}} \sum_{Q(x)=0}|x\rangle |y \rangle 
+\right)$. This entails implementing the oracle:
+$$2\sum_{Q(x) = 1} |x \rangle\langle x| - I$$
+   which is not a difficult task. Indeed, it is sufficient to take a classical implementation of the predicate $Q$ and turn it into its quantum analogous.
+    
+   2. To reflect back around $\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$, we need to implement the oracle:
+   $$2|P \rangle\langle P| - I$$
+   We can build this 
+
+we can implement a classical function that verifies if
 
 ## External resources
 

@@ -9,7 +9,7 @@ $$f: \mathbb{Z}_2^m \to \mathbb{Z}_2^n$$
 
 How do we implement this function in a quantum circuit? There are two problems at hand here:
 
-1. Any classical function can be classically implemented by using only NAND gates<sup>[WNL](#WNL)</sup>. So if we have a way to implement NAND in a quantum computer, we're done.
+1. Any classical function can be classically implemented by using only NAND gates<sup>[[WNL]](#WNL)</sup>. So if we have a way to implement NAND in a quantum computer, we're done.
 2. Quantum computing is reversible, so every classical function $f$ must be implemented as a unitary matrix $U_f$.
 
 
