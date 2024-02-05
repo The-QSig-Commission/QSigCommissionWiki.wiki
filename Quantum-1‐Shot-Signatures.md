@@ -91,9 +91,9 @@ $$\frac{1}{\sqrt{|\mathbb{Z}^n_2|}} \sum_{x \in \mathbb{Z}^n_2}|x\rangle |h(x) \
 
 Measuring on the second registry, this state becomes:
 
-$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$$
+$$\frac{1}{\sqrt{|Y|}} \sum_{x \in Y}|x\rangle |y \rangle$$
 
-Where $P$ is the set of the preimages of $P$.
+Where $Y$ is the set of the preimages of $y$.
 
 
 ### Running grover
@@ -104,46 +104,51 @@ Now, Bob wants to run Gover on the set of preimages of $h$ that hash to $y$, to 
 
 First of all, we can recast our state as follows:
 
-$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
-\sqrt{\frac{|P_0|}{|P|}} \left(
-    \frac{1}{\sqrt{|P_0|}} \sum_{Q(x)=0}|x\rangle |y \rangle 
+$$\frac{1}{\sqrt{|Y|}} \sum_{x \in P}|x\rangle |y \rangle = 
+\sqrt{\frac{|Y_0|}{|Y|}} \left(
+    \frac{1}{\sqrt{|Y_0|}} \sum_{x:\neg Q(x)}|x\rangle |y \rangle 
 \right) 
 + 
-\sqrt{\frac{|P_1|}{|P|}} \left(
-    \frac{1}{\sqrt{|P_1|}} \sum_{Q(x)=1}|x\rangle |y \rangle
+\sqrt{\frac{|Y_1|}{|Y|}} \left(
+    \frac{1}{\sqrt{|Y_1|}} \sum_{x:Q(x)}|x\rangle |y \rangle
 \right)$$
 
-Where $P_0$ are the preimages in $P$ that do not satisfy the predicate $Q$, whereas $P_1$ are the ones that do. 
+Where $Y_0$ are the preimages in $Y$ that do not satisfy the predicate $Q$, whereas $Y_1$ are the ones that do. 
 
-Clearly we have $P_0 \sqcup P_1 =P$. Furthermore, we may suppose that $P_0$ and $P_1$ are partitions of roughly the same size, that is, $P_{0,1} \sim \frac{P}{2}$ (when this is not the case, we can apply a transformation that makes it so, see the original paper for details, sec. 2.3 <sup>[[AGKZ]](#AGKZ)</sup>
+Clearly we have $Y_0 \sqcup Y_1 =Y$. Furthermore, we may suppose that $Y_0$ and $Y_1$ are partitions of roughly the same size, that is, $Y_{0,1} \sim \frac{Y}{2}$ (when this is not the case, we can apply a transformation that makes it so, see the original paper for details, sec. 2.3 <sup>[[AGKZ]](#AGKZ)</sup>
 ). Hence,
 
-$$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
+$$\frac{1}{\sqrt{|Y|}} \sum_{x \in Y}|x\rangle |y \rangle = 
 \frac{1}{\sqrt{2}} \left(
-    \sqrt{\frac{2}{|P|}} \sum_{Q(x)=0}|x\rangle |y \rangle 
+    \sqrt{\frac{2}{|Y|}} \sum_{x:\neg Q(x)}|x\rangle |y \rangle 
 \right) 
 + 
 \frac{1}{\sqrt{2}} \left(
-    \sqrt{\frac{2}{|P|}} \sum_{Q(x)=1}|x\rangle |y \rangle
+    \sqrt{\frac{2}{|Y|}} \sum_{x:Q(x)}|x\rangle |y \rangle
 \right)$$
 
 Running [[Grover search algorithm]] will boost the amplitude of one of these two components and reduce the amplitude of the other. This means boosting the probability of getting a preimage satisfying our predicate requirements at measurement time.
 By looking at the definition of Grover's algoruthm, we notice that to perform the search we need to build two oracles.
 
+
+#### Choosing the right hash function
+
 This is where the choice of the function $h$ becomes important. Up to now, $h$ could be pretty much any function. Indeed, everything we wrote would work also by picking functions $h$ that aren't cryptographically secure (with the obvious consequence of obtaining a very weak cryptographic scheme, obviously). But now, we need something more:
 
-   1. Supposing that we want only the preimages $x$ such that $Q(x) = 1$, we need to reflect the state $\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$ around 
+   1. Supposing that we want only the preimages $x$ such that $Q(x)$ is true, we need to reflect the state $\frac{1}{\sqrt{|Y|}} \sum_{x \in Y}|x\rangle |y \rangle$ around 
     the axis $\frac{1}{\sqrt{2}} \left(
-    \sqrt{\frac{2}{|P|}} \sum_{Q(x)=0}|x\rangle |y \rangle 
+    \sqrt{\frac{2}{|Y|}} \sum_{x:\neg Q(x)}|x\rangle |y \rangle 
 \right)$. This entails implementing the oracle:
-$$2\sum_{Q(x) = 1} |x \rangle\langle x| - I$$
+   $$2\sum_{x: \neg Q(x)} |x \rangle\langle x| - I$$
    which is not a difficult task. Indeed, it is sufficient to take a classical implementation of the predicate $Q$ and turn it into its quantum analogous.
     
-   2. To reflect back around $\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle$, we need to implement the oracle:
-   $$2|P \rangle\langle P| - I$$
-   We can build this 
+   2. To reflect back around $\frac{1}{\sqrt{|Y|}} \sum_{x \in Y}|x\rangle |y \rangle$, we need to implement the oracle:
+   $$2|Y \rangle\langle Y| - I$$
+   We can build this oracle if we have access to a classical oracle
+   $$2\sum_{x \in Y} |x \rangle\langle x| - I$$
+   But that's where things get very difficult. For a collision-resistant hash function (which is what we need), we are not able to write down $Y$ explicitly. If we could, then we could compute *arbitrary* preimages of $y$!
 
-we can implement a classical function that verifies if
+The candidate hash function for the job is built on top of affine partition schemes. It needs to be verified that this construction gives a collision-resistant hash.
 
 ## External resources
 
