@@ -98,7 +98,7 @@ Where $Y$ is the set of the preimages of $y$.
 
 ### Running grover
 
-This section implements point 6 of the [scheme above](#quantum-world-smarter-approach). We assumme that Bob fixed some predicate $Q$ and now receives a bit representing the truth value of the predicate.
+This section implements point 6 of the [scheme above](#quantum-world-smarter-approach). We assumme that Bob fixed some classical predicate $Q$ and now receives a bit representing the truth value of the predicate.
 
 Now, Bob wants to run Gover on the set of preimages of $h$ that hash to $y$, to search for those that satisfy or dissatisfy the predicate.
 
