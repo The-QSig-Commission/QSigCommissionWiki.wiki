@@ -7,7 +7,7 @@ for some fixed $d$.
 
 ### Cryptographic properties
 
-For cryptographic purposes, this is not particularly interesting. Indeed, if the data we care about is bound to be smaller than $\mathbb{Z}_2^d$, we could simply use the identity as our hash function. To be cryptographically interesting, a hash function needs to satisfy one or more of the properties below:
+For cryptographic purposes, this is not particularly interesting. Indeed, if the data we care about is bound to be smaller than $\mathbb{Z}_2^d$, we could simply use the identity as our hash function. To be cryptographically interesting, a hash function needs to satisfy one or more of the properties below[^2]:
 
 - **Preimage resistance:** Given a hash function $h: X \to Y$ and a $y \in Y$, it is difficult to find an $x \in X$ such that h(x) = y.
 - **Second-preimage resistance:** Given a hash function $h: X \to Y$ and a $x \in X$, it is difficult to find a second input $x′ \in X, x' \neq x$ such that $h(x) = h(x′)$.
@@ -15,7 +15,7 @@ For cryptographic purposes, this is not particularly interesting. Indeed, if the
 
 It is easy to see that the third condition implies the second: If it's difficult to find *any* $x \neq x'$ such that $h(x) = h(x')$, it is also difficult to find them when we fix a particular $x$ beforehand. Second-preimage resistance implies preimage resistance, but only in some circumstances (see [here](https://en.wikipedia.org/wiki/Preimage_attack) for details). In general, we are interested in collision resistance, which is the stronger property of the three. A collision resistant hash function is often called a *cryptographic hash function*
 
-Another interesting property, which will be very useful later on, is the following:
+Another interesting property, which will be very useful later on, is the following[^3]:
 
 - **Non-equivocation:** given a hash function $h: X \to Y$, $y \in Y$ and some predicate $p: Y \to \mathbb{Z}_2$, it is difficult, given a bit $b$, to find a $x \in X$ such that $h(x) = y$ and $p(x) = b$.
 
@@ -29,7 +29,7 @@ Building hash function is probably more of an art than a science. Indeed, the ma
 
 ## Equivocal hash functions
 
-By definition, the deal about hash functions is that they are difficult to invert. An equivocal hash function is a weird object that allows whoever has a secret key to be able to find a preimage *after* having computed a hash. An equivocal hash function is composed of the following functions:
+By definition, the deal about hash functions is that they are difficult to invert. An equivocal hash function is a weird object that allows whoever has a secret key to be able to find a preimage *after* having computed a hash. An equivocal hash function is composed of the following functions[^3]:
 
 - $\mathcal{Gen}(\mathtt{crs}) : (h, sk, p)$ Takes as input a common reference string $\mathtt{crs}$ and outputs a hash value $h$ together with a secret key $sk$ and a predicate $p: \mathbb{Z}_2^i \xrightarrow{h} \mathbb{Z}_2$;
 - $\mathcal{Eval}(\mathtt{crs}, x) : h$ Takes as input a common reference string $\mathtt{crs}$ and an input $x$, and outputs a hash $h$;
@@ -53,7 +53,7 @@ In the quantum world, this is not true anymore: Indeed, if the secret key gets *
 
 ## Chameleon hash functions
 
-A variation upon the topic of equivocating hash functions are Chameleon hash functions. They are defined as follows:
+A variation upon the topic of equivocating hash functions are Chameleon hash functions. They are defined as follows[^3]:
 
 - $\mathcal{Gen}(\mathtt{crs}) : (h, sk)$ Takes as input a common reference string $\mathtt{crs}$ and outputs a hash value $h$ together with a secret key $sk$;
 - $\mathcal{Eval}(\mathtt{crs}, x, r) : h$ Takes as input a common reference string $\mathtt{crs}$, an input $x$ and randomness $r$ and
@@ -78,7 +78,9 @@ Essentially, it has been proven in [2] that collision-resistant chameleon hash f
 
 
 ## External resources
-1. [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function)
-2. [Wikipedia: Preimage attack](https://en.wikipedia.org/wiki/Preimage_attack)
-3. [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
+[^1]: [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function)
+
+[^2]: [Wikipedia: Preimage attack](https://en.wikipedia.org/wiki/Preimage_attack)
+
+[^3]: [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
 Quantum/Classical Authentication](https://eprint.iacr.org/2020/107)

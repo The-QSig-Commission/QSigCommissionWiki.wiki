@@ -9,13 +9,13 @@ $$f: \mathbb{Z}_2^m \to \mathbb{Z}_2^n$$
 
 How do we implement this function in a quantum circuit? There are two problems at hand here:
 
-1. Any classical function can be classically implemented by using only NAND gates. So if we have a way to implement NAND in a quantum computer, we're done.
+1. Any classical function can be classically implemented by using only NAND gates[^1]. So if we have a way to implement NAND in a quantum computer, we're done.
 2. Quantum computing is reversible, so every classical function $f$ must be implemented as a unitary matrix $U_f$.
 
 
 ### Addressing point 2
 
-Looking at the sizes of domain and codomain of a classical function, we see that we already have a problem: If $$f:\mathbb{Z}_2^m \to \mathbb{Z}_2^n$$ and $m \neq n$, we have to be clever about how to write this so that the result is a unitary matrix. The main idea is considering $U_f$ to have type:
+Looking at the sizes of domain and codomain of a classical function, we see that we already have a problem: If $f:\mathbb{Z}_2^m \to \mathbb{Z}_2^n$ and $m \neq n$, we have to be clever about how to write this so that the result is a unitary matrix. The main idea is considering $U_f$ to have type:
 $$U_f: \mathbb{C}^{n+m} \to \mathbb{C}^{n+m}$$
 
 Moreover, since we're moving from the discreteness of $\mathbb{Z}_2$ to the continuum of $\mathbb{C}^2$, we need to define the behavior of $U_f$ not just on base vectors, but also on their superpositions. We do so by requiring that:
@@ -29,10 +29,10 @@ That is, we split the input into a registry of $m$ bits concatenated with a regi
 
 Now that we have the general shape of the unitary $U_f$ corresponding to $f$, we need to find an implementation. To do this, we need to find the unitary $U_{\text{NAND}}$ corresponding to a NAND gate. NAND can be obtained by composing AND and NOT gates, so if we can represent these gates as quantum gates, we are done.
 
-NOT is an invertible classical function, and can be easily implemented in the quantum world. The quantum gate we need is called 'Pauli X matrix' and is a unitary $X: \mathbb{C}^2 \to \mathbb{C}^2$ which applies a $\pi$ phase shift around the $Z$ axis. It is trivial to see that $X$ is a unitary matrix by looking at how it acts on basis vectors:
+NOT is an invertible classical function, and can be easily implemented in the quantum world. The quantum gate we need is called 'Pauli X matrix'[^2] and is a unitary $X: \mathbb{C}^2 \to \mathbb{C}^2$ which applies a $\pi$ phase shift around the $Z$ axis. It is trivial to see that $X$ is a unitary matrix by looking at how it acts on basis vectors:
 $$| 0 \rangle \mapsto | 1 \rangle \qquad | 1 \rangle \mapsto | 0 \rangle$$
 
-As for the AND gate, the quantum equivalent is called *Toffoli gate*. According to what we said above, since AND has 2-bit inputs and 1-bit outputs, the Toffoli gate will have type $T: \mathbb{C}^3 \to \mathbb{C}^3$. It is defined to act on the basis states as follows:
+As for the AND gate, the quantum equivalent is called *Toffoli gate*[^2]. According to what we said above, since AND has 2-bit inputs and 1-bit outputs, the Toffoli gate will have type $T: \mathbb{C}^3 \to \mathbb{C}^3$. It is defined to act on the basis states as follows:
 
 $$| a, b, c \rangle \mapsto |a, b, c \text{ XOR } (a \text{ AND } b) \rangle$$
 
@@ -54,4 +54,6 @@ Whereas the X gate is cheap, the Toffoli gate is expensive to run. Hence, even i
 
 ## External resources
 
-1. [Wiki: Quantum logic gates](https://en.wikipedia.org/wiki/Quantum_logic_gate)
+[^1]: [Wikipedia: NAND Logic](https://en.wikipedia.org/wiki/NAND_logic)
+
+[^2]: [Wikipedia: Quantum logic gates](https://en.wikipedia.org/wiki/Quantum_logic_gate)
