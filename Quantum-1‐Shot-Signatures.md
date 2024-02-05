@@ -68,7 +68,7 @@ Fist of all, for practical reasons, it is easier to work with functions that do 
 
 $$\bigsqcup_{i \leq n} \mathbb{Z}_2^i \xrightarrow{h} \mathbb{Z}_2^d$$
 
-Where $d$ is the target length of our hashes. Since we can represent a string of length $i \leq n$ as a string of length $n$ with padded $0$s on the left, we can further simplify and just set:
+Where $d$ is the target length of our hashes. Since we can represent a string of length $i \leq n$ as a string of length $n$ with padded $0$ on the left, we can further simplify and just set:
 
 $$\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^d$$
 
