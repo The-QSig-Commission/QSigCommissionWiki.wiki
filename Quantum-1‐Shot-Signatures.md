@@ -119,7 +119,8 @@ $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle =
 
 Where $P_0$ are the preimages in $P$ that do not satisfy the predicate $Q$, whereas $P_1$ are the ones that do. 
 
-Clearly we have $P_0 \sqcup P_1 =P$. Furthermore, we may suppose that $P_0$ and $P_1$ are partitions of roughly the same size, that is, $P_{0,1} \sim \frac{P}{2}$ (when this is not the case, we can apply a transformation that makes it so, see the original paper for details, sec. 2.3[^1]). Hence,
+Clearly we have $P_0 \sqcup P_1 =P$. Furthermore, we may suppose that $P_0$ and $P_1$ are partitions of roughly the same size, that is, $P_{0,1} \sim \frac{P}{2}$ (when this is not the case, we can apply a transformation that makes it so, see the original paper for details, sec. 2.3 <sup id="a1">[1](#AGKZ)</sup>
+). Hence,
 
 $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle = 
 \frac{1}{\sqrt{2}} \left(
@@ -133,5 +134,5 @@ $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle =
 
 ## External resources
 
-[^1]: [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
-Quantum/Classical Authentication](https://eprint.iacr.org/2020/107)
+<b id="AGKZ">1</b> [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
+Quantum/Classical Authentication](https://eprint.iacr.org/2020/107) [↩](#a1)
