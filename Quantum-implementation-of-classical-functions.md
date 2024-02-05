@@ -54,6 +54,6 @@ Whereas the X gate is cheap, the Toffoli gate is expensive to run. Hence, even i
 
 ## External resources
 
-<b id="WNL">[WNL]:</b> [Wikipedia: NAND Logic](https://en.wikipedia.org/wiki/NAND_logic)
+<span id="WNL">[WNL]:</span> [Wikipedia: NAND Logic](https://en.wikipedia.org/wiki/NAND_logic)
 
-<b id="WQLG">[WQLG]:</b>: [Wikipedia: Quantum logic gates](https://en.wikipedia.org/wiki/Quantum_logic_gate)
+<span id="WQLG">[WQLG]:</span>: [Wikipedia: Quantum logic gates](https://en.wikipedia.org/wiki/Quantum_logic_gate)
