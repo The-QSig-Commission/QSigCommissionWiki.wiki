@@ -134,5 +134,5 @@ $$\frac{1}{\sqrt{|P|}} \sum_{x \in P}|x\rangle |y \rangle =
 
 ## External resources
 
-<b id="AGKZ">1</b> [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
+<b id="AGKZ">[1]:</b> [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
 Quantum/Classical Authentication](https://eprint.iacr.org/2020/107) [↩](#a1)
