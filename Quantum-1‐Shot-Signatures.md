@@ -104,7 +104,7 @@ Now, Bob wants to run Gover on the set of preimages of $h$ that hash to $y$, to 
 
 First of all, we can recast our state as follows:
 
-$$\frac{1}{\sqrt{|Y|}} \sum_{x \in P}|x\rangle |y \rangle = 
+$$\frac{1}{\sqrt{|Y|}} \sum_{x \in Y}|x\rangle |y \rangle = 
 \sqrt{\frac{|Y_0|}{|Y|}} \left(
     \frac{1}{\sqrt{|Y_0|}} \sum_{x:\neg Q(x)}|x\rangle |y \rangle 
 \right) 
