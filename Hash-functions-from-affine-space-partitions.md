@@ -125,7 +125,7 @@ u^{(2)} &:= \zeta_{2}\left(M_{y_1} u^{(0)}\right) & y_{2} &:= \pi_{2} \left(M_{y
 \end{align*}
 $$
 
-Where $M_\epsilon, M_{y_1} \in GL(3, \mathbb{Z}_2)$ and $M_{y_1}$ leaves the third bit untouched.
+Where $M_\epsilon, M_{y_1} \in GL(3, \mathbb{Z}\_2)$ and $M_{y_1}$ leaves the third bit untouched.
 
 ### Complement hash function $H_M^\perp$
 
