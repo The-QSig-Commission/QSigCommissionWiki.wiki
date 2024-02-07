@@ -172,7 +172,7 @@ $$
 
 #### The complement hash function proper
 
-Define the complement hash function $\mathbb{Z}_2^n \times \mathbb{Z}_2^{s} \xrightarrow{h^\perp} \mathbb{Z}_2$ on $x_1 \dots x_n$ and $y_1 \dots y_s$ by computing $\mathfrak{A}_{y_1 \dots y_s} = (A_{y_1 \dots y_s}, \textbf{a})$ as above and then testing orthogonality between $x = (x_1, \dots, x_n)$ and the generators of the underlying linear space: 
+Define the complement hash function $\mathbb{Z}\_2^n \times \mathbb{Z}\_2^{s} \xrightarrow{h^\perp} \mathbb{Z}\_2$ on $x_1 \dots x_n$ and $y_1 \dots y_s$ by computing $\mathfrak{A}\_{y_1 \dots y_s} = (A_{y_1 \dots y_s}, \textbf{a})$ as above and then testing orthogonality between $x = (x_1, \dots, x_n)$ and the generators of the underlying linear space: 
 
 $$
 h^\perp(x_1 \dots x_n, y_1 \dots y_s) := \begin{cases}
