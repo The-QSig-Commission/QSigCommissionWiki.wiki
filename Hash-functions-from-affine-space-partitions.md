@@ -127,16 +127,16 @@ $$
 
 Where $M_\epsilon, M_{y_1} \in GL(3, \mathbb{Z}\_2)$ and $M_{y_1}$ leaves the third bit untouched.
 
-### Complement hash function $H_M^\perp$
+### Complement hash function $h^\perp$
 
 Now, we focus on the complement hash function $\mathbb{Z}_2^n \times \mathbb{Z}_2^s \xrightarrow{h^\perp} \mathbb{Z}_2$. To build it, first we need to recover an affine partition from the matrices defined [above](#matrices).
 
-An *ordered affine partition* is a partition of a vector space - in our case $\mathbb{Z}_2^n$ - made of $2^{s}$ affine subspaces. It is strongly advised to get acquainted with [[affine spaces]] before digging further.
+An *ordered affine partition* is a partition of a vector space - in our case $\mathbb{Z}_2^n$ - made of $2^{s}$ affine subspaces. It is strongly advised to get acquainted with [[affine subspaces]] before digging further.
 
 
 ## Ordered affine partitions
 
-As remarked in [], a $m$-dimensional affine subspace $\mathfrak{A}$ of $\mathbb{Z}_2^n$ can be defined by a pair $\mathfrak{A} = (A, \mathbf{a})$ of a full-rank $m \times n$ matrix $A$, whose rows span the underlying linear subspace, and an origin $\mathbf{a}$ that is a vector of $\mathbb{Z}_2^n$.
+A $m$-dimensional affine subspace $\mathfrak{A}$ of $\mathbb{Z}_2^n$ can be defined by a pair $\mathfrak{A} = (A, \mathbf{a})$ of a full-rank $m \times n$ matrix $A$, whose rows span the underlying linear subspace, and an origin $\mathbf{a}$ that is a vector of $\mathbb{Z}_2^n$.
 In particular, we can consider the standard $m$-dimensional linear subspace of $\mathbb{Z}_2^n$:
 
 $$
