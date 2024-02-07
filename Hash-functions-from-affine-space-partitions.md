@@ -105,7 +105,7 @@ $$
 
 Where $\delta_{j}$ is the $n$-dimensional vector which is $1$ at entry $j$ and zero everywhere else.
 
-Define the hash function $\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s$ by computing the bits $y_1\dots y_{s} = h(x_1 \dots x_n)$ as follows, where $j=0,...,s-1$ for the inductive steps (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
+Define the hash function $\mathbb{Z}\_2^n \xrightarrow{h} \mathbb{Z}\_2^s$ by computing the bits $y_1\dots y\_{s} = h(x_1 \dots x_n)$ as follows, where $j=0,...,s-1$ for the inductive steps (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
 
 $$
 \begin{align*}
