@@ -2,15 +2,15 @@ Here, we highlight a procedure to build a hash function using affine partitions.
 
 ## Rough idea
 
-In a nutshell, the idea is the following: A vector in the $n$-dimensional vector space on the field $\mathbb{Z}_2$, that is, as an element of the vector space $\mathbb{Z}_2^n$, can be identified by the bitstring:
+In a nutshell, the idea is the following: A vector in the $n$-dimensional vector space on the field $\mathbb{Z}_2$ - that is, as an element of the vector space $\mathbb{Z}_2^n$ - can be identified by the bitstring:
 $$x_1 \dots x_n$$
 
-There are $2^n$ vectors in this space. Write $n$ as $v + s$. Clearly there are many $v, s \geq 0$ for which $n = v + s$, just pick one.  
-An *ordered affine partition* of $\mathbb{Z}_2^n$ is a collection of $2^{s}$ *affine* subspaces of dimension $v$. Since there are $2^s$ such affine subspaces, we can identify each subspace with a bitstring 
+There are $2^n$ vectors in this space. Write $n$ as $(n-s) + s$. Clearly there are many $s \geq 0$ for which $n = (n-s) + s$, just pick one.  
+An *ordered affine partition* of $\mathbb{Z}_2^n$ is a collection of $2^{s}$ [[affine subspaces]] of dimension $(n-s)$. Since there are $2^s$ such affine subspaces, we can identify each subspace with a bitstring 
 
-$$y_1 \dots y_n.$$
+$$y_1 \dots y_s.$$
 
-Looking at cardinalities, we see that this checks out: Each $\mathbb{Z}_2^v$ has $2^v$ vectors. There are $2^s$ subspaces in our partition, and if they do not overlap (this is why we need them to be *affine subpaces* and not just vector subspaces!), then the total number of vectors across all affine subspaces is:
+Looking at cardinalities, we see that this checks out: Each $\mathbb{Z}_2^(n-s)$ has $2^(n-s)$ vectors. There are $2^s$ subspaces in our partition, and if they do not overlap (this is why we need them to be [[affine subpaces]] and not just vector subspaces!), then the total number of vectors across all affine subspaces is:
 
 $$2^v \cdot 2^p = 2^{v + s} = 2^n$$
 
