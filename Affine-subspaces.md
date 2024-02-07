@@ -39,16 +39,16 @@ a_m^1 & &\dots& & a_m^n\\
 \right)
 $$
 
-Where $(\mathbf{a}_1, \dots, \mathbf{a}_n)$ are the coordinates of the origin $\mathbf{a}$ in $\vec{V}$.
+Where $(\mathbf{a}_1, \dots, \mathbf{a}_n)$ are the coordinates in $\vec{V}$ of the origin $\mathbf{a}$.
 
-Calling $A$ the matrix above, then every point of $\mathfrak{A}$ can be written as:
-$$A x + \mathbf{a}$$
+Calling $A$ the matrix above, then every point $p$ of $\mathfrak{A}$ can be written as:
+$$p = A x + \mathbf{a}$$
 Where $x = (x_1, \dots, x_n)$ is any vector in $\vec{V}$. Unless $A$ has full rank, different vectors of $\vec{V}$ can be mapped to the same point in the affine subspace $\mathfrak{A}$. This is because $A$ is a $m \times n$ matrix of rank $m$.
 
 
 This coordinate description of the affine subspace can be made canonical as follows:
 
-1. Putting the matrix $A$ in [RREF](https://en.wikipedia.org/wiki/Row_echelon_form#Reduced_row_echelon_form);
+1. First, on has to put the matrix $A$ in [Reduced row echelon form](https://en.wikipedia.org/wiki/Row_echelon_form#Reduced_row_echelon_form);
 2. For each $i=1,...,m$, let $r$ be the $i$-th row of $A$ in RREF. Write $c$ for the pivot column of $r$ (the index of its leftmost non-zero entry). Subtract $r$ from $\mathbf{a}$ if $\mathbf{a}_{c}$ is non-zero.
 
 Hence, when working explicitly with coordinates, we can write $\mathfrak{A} := (A, \mathbf{a})$ where $A$ is the canonical matrix spanning $\vec{A}$ and $\mathbf{a} := (\mathbf{a}^1, \dots, \mathbf{a}^n)$ are the coordinates of the canonical origin $\mathbf{a}$.
