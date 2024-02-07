@@ -26,12 +26,16 @@ $$
 \mathfrak{A} = \left(
 \left(\begin{array}{cccccc}
 a_1^1 & &\dots& & a_1^n\\
-
- \vdots & &\ddots & & \vdots\\
-
+\vdots & &\ddots & & \vdots\\
 a_m^1 & &\dots& & a_m^n\\
 \end{array}\right),
-\left(\begin{array}{c}\mathbf{a}^1\\\vdots\\ \mathbf{a}^m\\ \vdots\\ \mathbf{a}^n\end{array}\right)
+\left(\begin{array}{c}
+\mathbf{a}^1\\
+\vdots\\
+\mathbf{a}^m\\
+\vdots\\
+\mathbf{a}^n
+\end{array}\right)
 \right)
 $$
 
