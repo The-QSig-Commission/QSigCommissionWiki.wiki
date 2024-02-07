@@ -154,7 +154,7 @@ This is nothing more than the usual vector subspace spanned by the first $m$ bas
 
 Again,f or $j=1,...,n$, write $\delta_{j}$ for the $n$-dimensional vector which is $1$ at entry $j$ and zero everywhere else.
 
-Given a family $\left(M_y\right)\_{y \in \mathbb{Z}\_2^{< s}}$, the corresponding ordered affine partition $\left(\mathfrak{A}\_y\right)_{y \in \mathbb{Z}\_2^{s}}$ is defined by a function associating to each $y_1 \dots y_s$ a $\mathfrak{A}_{y_1 \dots y_s}$; this function is defined inductively, where $j=s,...,1$ for the inductive cases (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
+Given a family $\left(M_y\right)\_{y \in \mathbb{Z}\_2^{< s}}$, the corresponding ordered affine partition $\left( \mathfrak{A}\_{y} \right)_{y \in \mathbb{Z}\_2^{s}}$ is defined by a function associating to each $y_1 \dots y_s$ a $\mathfrak{A}_{y_1 \dots y_s}$; this function is defined inductively, where $j=s,...,1$ for the inductive cases (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
 
 $$
 \begin{align*}
