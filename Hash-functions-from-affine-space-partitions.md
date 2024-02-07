@@ -80,6 +80,7 @@ as follows:
 
 1. First of all, fix any random matrix $M_\epsilon$ and map $\epsilon \mapsto M_\epsilon$. There are no restrictions here, $M_\epsilon$ can be any matrix in $GL(n, \mathbb{Z}_2)$. 
 2. For each $1 \leq j < s$, fix two random invertible matrices $m_{j,0}, m_{j,1} \in GL(n, \mathbb{Z}_2)$ such that $m_{j,b}$ acts trivially on the last $j$ bits:
+
 $$
 m_{j,b} = \left(\begin{array}{c|c}
 \hat{m}_{j,b} & 0\\
