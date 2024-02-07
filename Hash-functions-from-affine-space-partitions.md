@@ -70,7 +70,7 @@ First of all, to build $\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s$ we will n
 
 #### Matrices
 
-Write $\mathbb{Z}^{< s}\_2 := \\{*\\} \sqcup \mathbb{Z}_2 \sqcup \dots \sqcup\mathbb{Z}_2^{s-1}$ be the bitstrings $y$ of length $0 \leq \ell(y)< s$ inclusive of the empty bitstring $\varepsilon$.
+Write $\mathbb{Z}^{< s}\_2 := \\{\epsilon \\} \sqcup \mathbb{Z}_2 \sqcup \dots \sqcup\mathbb{Z}_2^{s-1}$ to denote the set of all bitstrings $y$ of length $0 \leq \ell(y)< s$ inclusive of the empty bitstring $\varepsilon$.
 
 Build a function:
 
