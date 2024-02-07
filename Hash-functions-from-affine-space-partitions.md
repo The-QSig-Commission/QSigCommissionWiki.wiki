@@ -78,17 +78,15 @@ $$\mathbb{Z}_2^{< s} \to GL(n, \mathbb{Z}_2)$$
 
 as follows:
 
-1. First of all, fix any random matrix $M_\epsilon$ and map $\epsilon \mapsto M_\epsilon$. There are no restrictions here, $M_\epsilon$ can be any matrix in $GL(n, \mathbb{Z}_2)$. 
-2. For each $1 \leq j < s$, fix two random invertible matrices $m_{j,0}, m_{j,1} \in GL(n, \mathbb{Z}_2)$ such that $m_{j,b}$ acts trivially on the last $j$ bits:
+- First of all, fix any random matrix $M_\epsilon$ and map $\epsilon \mapsto M_\epsilon$. There are no restrictions here, $M_\epsilon$ can be any matrix in $GL(n, \mathbb{Z}_2)$. 
+- For each $1 \leq j < s$, fix two random invertible matrices $m_{j,0}, m_{j,1} \in GL(n\, \mathbb{Z}\_2)$ such that $m_{j,b}$ acts trivially on the last $j$ bits:
 
-$$
-m_{j,b} = \left(\begin{array}{c|c}
+$$m_{j,b} = \left(\begin{array}{c|c}
 \hat{m}_{j,b} & 0\\
-\hline
-0 & \mathbb{1}_{j}
-\end{array}\right)
-$$
-Given a bitstring $y_1 \dots y_j$ with $j < s$, map it to $m_{j, y_j}$.
+\hline 0 & \mathbb{1}\_{j}
+\end{array}\right)$$
+
+  Given a bitstring $y_1 \dots y_j$ with $j < s$, map it to $m_{j, y_j}$.
 
 So, for example, $0101 \mapsto m_{4,1}$ whereas $110 \mapsto m_{3,0}$.
 
