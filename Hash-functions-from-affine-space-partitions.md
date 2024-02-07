@@ -41,9 +41,8 @@ The following construction achieves this by means of permutations. This has the 
 
 The idea to build $\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s$ is as follows, inductively:
 - Start with an input $x_0 = x^0_1 \dots x^0_n$. 
-  - If $x^0_n = 0$, 'scramble' $x_0$ by applying an invertible matrix $M_{0,0}$ to the vector $(x^0_1, \dots, x^0_n)$.
-  - If $x^0_n = 1$, 'scramble' $x_0$ by applying another invertible matrix $M_{0,1}$ to $(x^0_1, \dots, x^0_n)$.
-- In any case, the result will be a vector  $x_1 = (x^1_1, \dots, x^1_n)$. $x^1_n$ is the first bit of the hash.
+- 'Scramble' $x_0$ by applying an invertible matrix $M_{\epsilon}$ to the vector $(x^0_1, \dots, x^0_n)$.
+- The result will be a vector  $x_1 = (x^1_1, \dots, x^1_n)$. $x^1_n$ is the first bit of the hash.
 - Set $x^1_n = 0$.
 - Inductive step: We have $x_j = (x^j_1, \dots, x^j_{n-j}, \underbrace{0, \dots, 0}_{j})$. 
   - If $x^j_{n-j} = 0$, 'scramble' $x_j$ by applying an invertible matrix $M_{j,0}$ to it that leaves the last $i$ bits untouched.
