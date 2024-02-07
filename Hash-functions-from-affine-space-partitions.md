@@ -94,7 +94,7 @@ By construction, this defines a family of invertible matrices $M_y \in GL(n, \ma
 
 Now we are ready to build $\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s$.
 
-Write $\pi_{j}: \mathbb{Z}_2^n \rightarrow \mathbb{Z}\_2$ for the projection onto the $j$-th bit. Write $\zeta_{j}:\mathbb{Z}_2^n \rightarrow \mathbb{Z}_2^n$ for the function which sets the $j$-th bit of its input to 0:
+Write $\pi_{j}: \mathbb{Z}\_2^n \rightarrow \mathbb{Z}\_2$ for the projection onto the $j$-th bit. Write $\zeta_{j}:\mathbb{Z}_2^n \rightarrow \mathbb{Z}_2^n$ for the function which sets the $j$-th bit of its input to 0:
 
 $$
 \zeta_{j}(x) := \begin{cases}
