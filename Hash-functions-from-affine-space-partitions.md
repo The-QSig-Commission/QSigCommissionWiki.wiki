@@ -10,9 +10,9 @@ An *ordered affine partition* of $\mathbb{Z}_2^n$ is a collection of $2^{s}$ [[a
 
 $$y_1 \dots y_s.$$
 
-Looking at cardinalities, we see that this checks out: Each $\mathbb{Z}_2^(n-s)$ has $2^(n-s)$ vectors. There are $2^s$ subspaces in our partition, and if they do not overlap (this is why we need them to be [[affine subpaces]] and not just vector subspaces!), then the total number of vectors across all affine subspaces is:
+Looking at cardinalities, we see that this checks out: Each $\mathbb{Z}_2^{n-s}$ has $2^(n-s)$ vectors. There are $2^s$ subspaces in our partition, and if they do not overlap (this is why we need them to be [[affine subspaces]] and not just vector subspaces!), then the total number of vectors across all affine subspaces is:
 
-$$2^v \cdot 2^p = 2^{v + s} = 2^n$$
+$$2^{n-s} \cdot 2^s = 2^{n-s + s} = 2^n$$
 
 Which is as many vectors as there are in $\mathbb{Z}_2^n$, as we wanted. 
 
