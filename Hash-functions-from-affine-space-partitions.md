@@ -29,7 +29,7 @@ With the following properties:
 - $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
 - $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
 
-From this properties, we see that $h$ is the 'hashing function' which returns the subspace number a vector is mapped in. $h^{\perp}$ takes a vector $x$ and a subspace number $y$, and tells us if $x$ is in a subspace orthogonal to the one with number $y$. This orthogonality test is what we need to perform [[Grover search algorithm]] when we compute [[Quantum 1‐Shot Signatures]].
+From this properties, we see that $h$ is the 'hashing function' which returns the subspace number a vector is mapped in. $h^{\perp}$ takes a vector $x$ and a subspace number $y$, and tells us if $x$ is in a subspace orthogonal to the one with number $y$. This orthogonality test is what we need to perform [[Grover search algorithm]] when we compute [[quantum 1‐shot signatures]].
 
 There is a very simple case of hash function that we can consider: We can set $h$ to be the function that returns the last $s$ bits of our input.
 
