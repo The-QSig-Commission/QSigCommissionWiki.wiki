@@ -5,7 +5,7 @@ $$x = x^1 v_1 + \dots + x^n v_n$$
 Where $x^i$ are elements in the base field and $v_i$ are the basis vectors of $\vec{V}$. We call $(x^1, \dots, x^n)$ the *coordinates* of $x$.
 
 
-Having fixed $\vec{V}$, each affine $m$-dimensional subspace $\mathfrak{A}$ comes with:
+Having fixed $\vec{V}$, each affine $m$-dimensional subspace $\mathfrak{A}$ of $\vec{V}$ comes with:
 - A vector $\mathbf{a}$ of $\vec{V}$, called *origin*;
 - An associated $m$-dimensional vector subspace of $\vec{V}$, called $\vec{A}$.
 
@@ -14,11 +14,11 @@ These are enough to completely characterize $\mathfrak{A}$: Having chosen a basi
 $$p = \mathbf{a} + p^1 a_1 + \dots + p^m a_m$$
 
 With $p^i$ again ranging in the base field. So we simply denote $\mathfrak{A} := (\vec{A}, \mathbf{a})$.
-$\mathbf{a}$ effectively defines 'by how much' we are translating the space $\vec{A}$. Every vector space $\vec{V}$ can be trivially considered as an affine subspace of itself by setting $\mathfrak{V} := (\vec{V}, 0)$.
+Effectively, $\mathbf{a}$ defines 'by how much' we are translating the 'linear' subspace $\vec{A}$. Every vector space $\vec{V}$ can be trivially considered as an affine subspace of itself by setting $\mathfrak{V} := (\vec{V}, 0)$.
 
 ## Coordinate representation
 
-Let  $\mathfrak{A} := (\vec{A}, \mathbf{a})$ be a $m$-dimensional subspace of the $n$-dimensional vector space $\vec{V}$. Choose a basis $a_1, a_m$ for $\vec{A}$. Since $\vec{A}$ is a subspace of $\vec{V}$, each $a_i$ is in particular a vector of $\vec{V}$ with coordinates $(a_i^1, \dots, a_i^n)$.
+Let  $\mathfrak{A} := (\vec{A}, \mathbf{a})$ be a $m$-dimensional subspace of the $n$-dimensional vector space $\vec{V}$. Choose a basis $a_1, \dots, a_m$ for $\vec{A}$. Since $\vec{A}$ is a subspace of $\vec{V}$, each $a_i$ is in particular a vector of $\vec{V}$ with coordinates $(a_i^1, \dots, a_i^n)$.
 
 Then we can explicitly denote $\mathfrak{A}$ by:
 
@@ -26,7 +26,7 @@ $$
 \mathfrak{A} = \left(
 \left(\begin{array}{cccccc}
 a_1^1 & &\dots& & a_1^n\\
-\vdots & &\ddots & & \vdots\\
+\\vdots & &\ddots & & \vdots\\
 a_m^1 & &\dots& & a_m^n\\
 \end{array}\right),
 \left(\begin{array}{c}\mathbf{a}^1\\\vdots\\ \mathbf{a}^m\\ \vdots\\ \mathbf{a}^n\end{array}\right)
