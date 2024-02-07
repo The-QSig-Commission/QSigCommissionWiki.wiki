@@ -154,17 +154,18 @@ This is nothing more than the usual vector subspace spanned by the first $m$ bas
 
 Again,f or $j=1,...,n$, write $\delta_{j}$ for the $n$-dimensional vector which is $1$ at entry $j$ and zero everywhere else.
 
-Given a family $\left(M_y\right)\_{y \in \mathbb{Z}\_2^{< s}}$, the corresponding ordered affine partition $\left( \mathfrak{A}\_{y} \right)_{y \in \mathbb{Z}\_2^{s}}$ is defined by a function associating to each $y_1 \dots y_s$ a $\mathfrak{A}_{y_1 \dots y_s}$; this function is defined inductively, where $j=s,...,1$ for the inductive cases (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
+Given a family $\left(M_y\right)\_{y \in \mathbb{Z}\_2^{< s}}$, the corresponding ordered affine partition 
+$\left( \mathfrak{A}\_{y} \right)\_{y \in \mathbb{Z}\_2^{s}}$ 
+is defined by a function associating to each $y_1 \dots y_s$ a $\mathfrak{A}_{y_1 \dots y_s}$; this function is defined inductively, where $j=s,...,1$ for the inductive cases (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
 
 $$
 \begin{align*}
-\mathfrak{A}_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}_{n-s}\\
-
-\mathfrak{A}_{y_1 \dots y_s}^{(i-1)} &:=
-M_{y_1...y_{j-1}}^{-1} \left(
-\mathfrak{A}_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
+\mathfrak{A}\_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}\_{n-s}\\
+\mathfrak{A}\_{y_1 \dots y_s}^{(j-1)} &:=
+M\_{y_1...y_\{j-1}}^{-1} \left(
+\mathfrak{A}\_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
 \right)\\
-\mathfrak{A}_{y_1 \dots y_s} &:= \mathfrak{A}_{y_1 \dots y_s}^{(0)}
+\mathfrak{A}\_{y_1 \dots y_s} &:= \mathfrak{A}\_{y_1 \dots y_s}^{(0)}
 \end{align*}
 $$
 
