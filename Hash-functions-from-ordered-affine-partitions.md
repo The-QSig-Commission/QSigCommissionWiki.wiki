@@ -232,7 +232,7 @@ To satisfy the following properties:
 
 Property 2 holds naturally by the definition of $h^{\perp}$, which is spelled out in the [dedicated section](#the-complement-hash-function-proper).
 
-As for property 1, consider a bitstring $x_1 \dots x_n$. TODO
+As for property 1, see [[here | Proofs around affine space partitions#proof of property 1 of the hash function]].
 
 
 ### Cryptographic properties
