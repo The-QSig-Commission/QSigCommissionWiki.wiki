@@ -18,12 +18,12 @@ Which is as many vectors as there are in $\mathbb{Z}_2^n$, as we wanted.
 
 Given an ordered affine partition, we can build two functions:
 
-$$
+```math
 \begin{align*}
 \mathbb{Z}_2^n &\xrightarrow{h} \mathbb{Z}_2^s\\
 \mathbb{Z}_2^n \times \mathbb{Z}_2^s &\xrightarrow{h^\perp} \mathbb{Z}_2
 \end{align*}
-$$
+```
 
 With the following properties:
 - $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
@@ -70,7 +70,7 @@ First of all, to build $\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s$ we will n
 
 #### Matrices
 
-Write $\mathbb{Z}^{< s}\_2 := \\{\epsilon \\} \sqcup \mathbb{Z}_2 \sqcup \dots \sqcup\mathbb{Z}_2^{s-1}$ to denote the set of all bitstrings $y$ of length $0 \leq \ell(y)< s$ inclusive of the empty bitstring $\varepsilon$.
+Write $`\mathbb{Z}^{< s}\_2 := \{\epsilon \} \sqcup \mathbb{Z}_2 \sqcup \dots \sqcup \mathbb{Z}_2^{s-1}`$ to denote the set of all bitstrings $y$ of length $0 \leq \ell(y)< s$ inclusive of the empty bitstring $\varepsilon$.
 
 Build a function:
 
@@ -79,51 +79,55 @@ $$\mathbb{Z}_2^{< s} \to GL(n, \mathbb{Z}_2)$$
 as follows:
 
 - First of all, fix any random matrix $M_\epsilon$ and map $\epsilon \mapsto M_\epsilon$. There are no restrictions here, $M_\epsilon$ can be any matrix in $GL(n, \mathbb{Z}_2)$. 
-- For each $1 \leq j < s$, fix two random invertible matrices $m_{j,0}, m_{j,1} \in GL(n\, \mathbb{Z}\_2)$ such that $m_{j,b}$ acts trivially on the last $j$ bits:
+- For each $1 \leq j < s$, fix two random invertible matrices $`m_{j,0}, m_{j,1} \in GL(n, \mathbb{Z}_2)`$ such that $m_{j,b}$ acts trivially on the last $j$ bits:
 
-$$m_{j,b} = \left(\begin{array}{c|c} \hat{m}\_{j,b} & 0\\\\ \hline 0 & \mathbb{1}\_{j} \end{array}\right)$$
+```math
+m_{j,b} = \left(\begin{array}{c|c} \hat{m}_{j,b} & 0\\
+\hline 0 & \mathbb{1}_{j} 
+\end{array}\right)
+```
 
 Given a bitstring $y_1 \dots y_j$ with $j < s$, map it to $m_{j, y_j}$.
 
 So, for example, $0101 \mapsto m_{4,1}$ whereas $110 \mapsto m_{3,0}$.
 
-By construction, this defines a family of invertible matrices $M_y \in GL(n, \mathbb{Z}_2)$ indexed by $y \in \mathbb{Z}_2^{< s}$ such that $M_y$ acts trivially on the last $\ell(y)$ bits of its input.
+By construction, this defines a family of invertible matrices $`M_y \in GL(n, \mathbb{Z}_2)`$ indexed by $`y \in \mathbb{Z}_2^{< s}`$ such that $M_y$ acts trivially on the last $\ell(y)$ bits of its input.
 
 
 #### The hash function proper
 
-Now we are ready to build $\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s$.
+Now we are ready to build $`\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s`$.
 
-Write $\pi_{j}: \mathbb{Z}\_2^n \rightarrow \mathbb{Z}\_2$ for the projection onto the $j$-th bit. Write $\zeta_{j}:\mathbb{Z}_2^n \rightarrow \mathbb{Z}_2^n$ for the function which sets the $j$-th bit of its input to 0:
+Write $`\pi_{j}: \mathbb{Z}_2^n \rightarrow \mathbb{Z}_2`$ for the projection onto the $j$-th bit. Write $`\zeta_{j}:\mathbb{Z}_2^n \rightarrow \mathbb{Z}_2^n`$ for the function which sets the $j$-th bit of its input to 0:
 
-$$
+```math
 \zeta_{j}(x) := \begin{cases}
 x & \text{ if } \pi_j (x) = 0 \\
 x \text{ XOR }\delta_{j} & \text{ if } \pi_j (x) = 1
 \end{cases}
-$$
+```
 
 Where $\delta_{j}$ is the $n$-dimensional vector which is $1$ at entry $j$ and zero everywhere else.
 
-Define the hash function $\mathbb{Z}\_2^n \xrightarrow{h} \mathbb{Z}\_2^s$ by computing the bits $y_1\dots y\_{s} = h(x_1 \dots x_n)$ as follows, where $j=0,...,s-1$ for the inductive steps (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
+Define the hash function $`\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s`$ by computing the bits $`y_1\dots y_{s} = h(x_1 \dots x_n)`$ as follows, where $j=0,...,s-1$ for the inductive steps (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
 
-$$
+```math
 \begin{align*}
 u^{(0)} &:= (x_1, \dots, x_n) \\
 u^{(j+1)} &:= \zeta\_{n-j}\left(M_{y\_1\dots y\_j} u^{(j)}\right) \\
 y_{j+1} &:= \pi\_{n-j} \left(M_{y\_1\dots y\_j} u^{(j)}\right) \\
 \end{align*}
-$$
+```
 
 So, for instance, given $x_1x_2x_3$ and $s = 2$, we have:
 
-$$
+```math
 \begin{align*}
 u^{(0)} &:= (x_1,x_2,x_3) \\
 u^{(1)} &:= \zeta_{3}\left(M_{\epsilon} u^{(0)}\right) & y_{1} &:= \pi_{3} \left(M_{\epsilon} u^{(0)}\right) \\
 u^{(2)} &:= \zeta_{2}\left(M_{y_1} u^{(0)}\right) & y_{2} &:= \pi_{2} \left(M_{y_1} u^{(j)}\right) \\
 \end{align*}
-$$
+```
 
 Where $M_\epsilon, M_{y_1} \in GL(3, \mathbb{Z}\_2)$ and $M_{y_1}$ leaves the third bit untouched.
 
@@ -139,7 +143,7 @@ An *ordered affine partition* is a partition of a vector space - in our case $\m
 A $m$-dimensional affine subspace $\mathfrak{A}$ of $\mathbb{Z}_2^n$ can be defined by a pair $\mathfrak{A} = (A, \mathbf{a})$ of a full-rank $m \times n$ matrix $A$, whose rows span the underlying linear subspace, and an origin $\mathbf{a}$ that is a vector of $\mathbb{Z}_2^n$.
 In particular, we can consider the standard $m$-dimensional linear subspace of $\mathbb{Z}_2^n$:
 
-$$
+```math
 \mathfrak{S}_{m} = \left(
 \left(\begin{array}{cccccc}
 1 & \dots & 0 & 0 & \dots & 0\\
@@ -148,38 +152,38 @@ $$
 \end{array}\right),
 \left(\begin{array}{c}0 \\\\ \vdots \\\\ 0\end{array}\right)
 \right)
-$$
+```
 
 This is nothing more than the usual vector subspace spanned by the first $m$ basis vectors of $\mathbb{Z}_2^n$, seen as an affine space where the origin trivially coincides with the zero vector.
 
 Again,f or $j=1,...,n$, write $\delta_{j}$ for the $n$-dimensional vector which is $1$ at entry $j$ and zero everywhere else.
 
-Given a family $\left(M_y\right)\_{y \in \mathbb{Z}\_2^{< s}}$, the corresponding ordered affine partition 
-$\left( \mathfrak{A}\_{y} \right)\_{y \in \mathbb{Z}\_2^{s}}$ 
-is defined by a function mapping each $y_1 \dots y_s \mapsto \mathfrak{A}_{y_1 \dots y_s}$; this function is defined inductively, where $j=s,...,1$ for the inductive cases (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
+Given a family $`\left(M_y\right)_{y \in \mathbb{Z}_2^{< s}}`$, the corresponding ordered affine partition 
+$`\left( \mathfrak{A}_{y} \right)_{y \in \mathbb{Z}_2^{s}}`$ 
+is defined by a function mapping each $`y_1 \dots y_s \mapsto \mathfrak{A}_{y_1 \dots y_s}`$; this function is defined inductively, where $j=s,...,1$ for the inductive cases (we set $y_1...y_j \equiv \varepsilon$ for $j = 0$):
 
-$$
+```math
 \begin{align*}
-\mathfrak{A}\_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}\_{n-s}\\
-\mathfrak{A}\_{y_1 \dots y_s}^{(j-1)} &:=
-M\_{y_1...y_\{j-1}}^{-1} \left(
+\mathfrak{A}_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}_{n-s}\\
+\mathfrak{A}_{y_1 \dots y_s}^{(j-1)} &:=
+M\_{y_1...y_{j-1}}^{-1} \left(
 \mathfrak{A}\_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
 \right)\\
-\mathfrak{A}\_{y_1 \dots y_s} &:= \mathfrak{A}\_{y_1 \dots y_s}^{(0)}
+\mathfrak{A}_{y_1 \dots y_s} &:= \mathfrak{A}_{y_1 \dots y_s}^{(0)}
 \end{align*}
-$$
+```
 
 
 #### The complement hash function proper
 
-Define the complement hash function $\mathbb{Z}\_2^n \times \mathbb{Z}\_2^{s} \xrightarrow{h^\perp} \mathbb{Z}\_2$ on $x_1 \dots x_n$ and $y_1 \dots y_s$ by computing $\mathfrak{A}\_{y_1 \dots y_s} = (A_{y_1 \dots y_s}, \textbf{a})$ as above and then testing orthogonality between $x = (x_1, \dots, x_n)$ and the generators of the underlying linear space: 
+Define the complement hash function $`\mathbb{Z}_2^n \times \mathbb{Z}_2^{s} \xrightarrow{h^\perp} \mathbb{Z}_2`$ on $x_1 \dots x_n$ and $y_1 \dots y_s$ by computing $`\mathfrak{A}_{y_1 \dots y_s} = (A_{y_1 \dots y_s}, \textbf{a})`$ as above and then testing orthogonality between $x = (x_1, \dots, x_n)$ and the generators of the underlying linear space: 
 
-$$
+```math
 h^\perp(x_1 \dots x_n, y_1 \dots y_s) := \begin{cases}
 1 & \text{ if } A_{ y_1 \dots y_s} x = 0 \\
 0 & \text{ otherwise}
 \end{cases}
-$$
+```
 
 Above, $A_{ y_1 \dots y_s} x$ is matrix-vector multiplication, and we are checking that the result is the zero vector. This is equivalent to the inner product of the vector $(x_1, \dots, x_n)$ with each row of $A_{ y_1 \dots y_s}$ being the 0 vector, which is the statement of orthogonality of $(x_1, \dots, x_n)$ to the linear subspace spanned by the rows of $A_{ y_1 \dots y_s}$:
 
@@ -298,7 +302,7 @@ Notice that by definition $`\mathfrak{S}_{n-(j+1)}`$ is the affine subspace span
 
 spans the whole $`\mathfrak{S}_{n-j}`$. This proves that $`M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}`$ is a partition of  $`\mathfrak{S}_{n-j}`$. 
 
-Since $M_{y_1...y_{j}}$ is invertible and acts only on the first $n-j$ components of its input. Moreover is bijective, and so sends every vector in $`\mathfrak{S}_{n-j}`$ to a vector in $`\mathfrak{S}_{n-j}`$. This means that multiplying every element of a partition of $`\mathfrak{S}_{n-j}`$ by $`M^{-1}_{y_1...y_{j}}`$ gives back a partition of $`\mathfrak{S}_{n-j}`$.
+Since $M_{y_1...y_{j}}$ is bijective and acts only on the first $n-j$ components of its input, it sends every vector in $`\mathfrak{S}_{n-j}`$ to a vector in $`\mathfrak{S}_{n-j}`$. This means that multiplying every element of a partition of $`\mathfrak{S}_{n-j}`$ by $`M^{-1}_{y_1...y_{j}}`$ gives back a partition of $`\mathfrak{S}_{n-j}`$.
 
 Hence $`\mathcal{A}_{y_1...y_j}^{(j)}`$, which can be obtained by multiplying every element of the partition $`M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}`$ by $`M^{-1}_{y_1...y_{j}}`$,
 is a partition of $`\mathfrak{S}_{n-j}`$. This concludes the proof.
