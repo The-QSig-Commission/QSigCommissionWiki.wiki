@@ -149,7 +149,7 @@ In particular, we can consider the standard $m$-dimensional linear subspace of $
 \vdots & \ddots & \vdots & \vdots & \ddots & \vdots\\
 0 & \dots & 1 & 0 & \dots & 0\\
 \end{array}\right),
-\left(\begin{array}{c}0 \\\\ \vdots \\\\ 0\end{array}\right)
+\left(\begin{array}{c}0 \\ \vdots \\ 0\end{array}\right)
 \right)
 ```
 
