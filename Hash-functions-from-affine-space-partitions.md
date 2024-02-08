@@ -147,7 +147,7 @@ In particular, we can consider the standard $m$-dimensional linear subspace of $
 \left(\begin{array}{cccccc}
 1 & \dots & 0 & 0 & \dots & 0\\
 \vdots & \ddots & \vdots & \vdots & \ddots & \vdots\\
-0 & \dots & 1 & 0 & \dots & 0\\
+0 & \dots & 1 & 0 & \dots & 0
 \end{array}\right),
 \left(\begin{array}{c}0 \\ \vdots \\ 0\end{array}\right)
 \right)
@@ -194,7 +194,7 @@ r_1 \\ \vdots \\ r_m
 = \left(\begin{array}{cccccc}
 r_1^1 & & \dots & & r_1^n \\
 \vdots & & \ddots & & \vdots \\
-r_m^1 & & \dots & & r_m^n \\
+r_m^1 & & \dots & & r_m^n
 \end{array}\right)
 \left(\begin{array}{c}
 x_1 \\ \vdots \\ x_n
