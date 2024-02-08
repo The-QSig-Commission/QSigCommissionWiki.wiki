@@ -148,7 +148,7 @@ This is where the choice of the function $h$ becomes important. Up to now, $h$ c
    $$2\sum_{x \in Y} |x \rangle\langle x| - I$$
    But that's where things get very difficult. For a collision-resistant hash function (which is what we need), we are not able to write down $Y$ explicitly. If we could, then we could compute *arbitrary* preimages of $y$!
 
-The candidate hash function for the job is built on top of affine partition schemes. It needs to be verified that this construction gives a collision-resistant hash.
+The [[candidate hash|hash functions from ordered affine partitions]] function for the job is built on top of ordered affine partitions. It is an open research topic to ascertain that this construction gives a collision-resistant hash.
 
 ## External resources
 

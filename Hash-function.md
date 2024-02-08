@@ -43,6 +43,7 @@ The idea is this: $\mathcal{Eval}$ is just a standard hash function: having set 
 
 With the secret key, we are able to compute a posteriori a preimage of $h$ that satisfies the predicate $p$ by using $\mathcal{Equiv}$ (which stands for 'equivocate').
 
+We build one of such equivocal hash functions using [[ordered affine partitions|hash functions from ordered affine partitions]].
 
 ### Equivocation vs collision resistance
 
