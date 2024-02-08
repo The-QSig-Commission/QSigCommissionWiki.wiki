@@ -1,5 +1,9 @@
+This page contains mathematical proofs in the context of [[hash functions from ordered affine partitions]].
+
+## Proof that our procedure defines a valid partition
+
 Here we prove  that $`\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}`$, computed as in 
-the page [[hash functions from affine space partitions]], effectively defines an ordered affine partition.
+the page [[hash functions from ordered affine partitions]], effectively defines an ordered affine partition.
 
 We defined the partition $`\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}`$ inductively. Given a bitstring $y_1 \dots y_s$, the corresponding $\mathfrak{A}_{y_1 \dots y_s}$ is computed, for $i=s,...,1$, as:
 
@@ -101,7 +105,20 @@ is a partition of $`\mathfrak{S}_{n-j}`$. This concludes the proof.
 
 
 
-### Other proof
+### Proof of property 1 of the hash function
+
+Here we prove that the functions
+
+```math
+\begin{align*}
+\mathbb{Z}_2^n &\xrightarrow{h} \mathbb{Z}_2^s\\
+\mathbb{Z}_2^n \times \mathbb{Z}_2^s &\xrightarrow{h^\perp} \mathbb{Z}_2
+\end{align*}
+```
+defined in the page [[hash functions from ordered affine partitions]] satisfy the following property:
+
+$h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
+
 
 ```math
 \begin{align*}
