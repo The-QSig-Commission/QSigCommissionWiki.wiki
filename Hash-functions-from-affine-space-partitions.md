@@ -26,8 +26,8 @@ Given an ordered affine partition, we can build two functions:
 ```
 
 With the following properties:
-- $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
-- $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
+- $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_s$.
+- $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_s$.
 
 From this properties, we see that $h$ is the 'hashing function' which returns the subspace number a vector is mapped in. $h^{\perp}$ is what allows us to equivocate: It takes a vector $x$ and a subspace number $y$, and tells us if $x$ is in a subspace orthogonal to the one with number $y$. This orthogonality test is what we need to turn our construction into an honest [[equivocal hash function | hash function#equivocal hash function]]. Indeed:
 
@@ -227,8 +227,8 @@ Recall that we require the functions:
 ```
 
 To satisfy the following properties:
-1. $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
-2. $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
+1. $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_s$.
+2. $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_s$.
 
 Property 2 holds naturally by the definition of $h^{\perp}$, which is spelled out in the [dedicated section](#the-complement-hash-function-proper).
 

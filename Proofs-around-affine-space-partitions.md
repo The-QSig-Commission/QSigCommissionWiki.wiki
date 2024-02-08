@@ -117,8 +117,9 @@ Here we prove that the functions
 ```
 defined in the page [[hash functions from ordered affine partitions]] satisfy the following property:
 
-$h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
+$h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_s$.
 
+First of all, recall that the affine subspace corresponding to $y_1 \dots y_s$ is calculated inductively for $s \geq j \geq 1$ via the following procedure:
 
 ```math
 \begin{align*}
@@ -131,10 +132,58 @@ M_{y_1...y_{j-1}}^{-1} \left(
 \end{align*}
 ```
 
+On the other hand, given a bitstring $x_1 \dots x_n$, its corresponding hash is calculated inductively as follows for $1 \leq j \leq s$:
+
 ```math
 \begin{align*}
 u^{(0)} &:= (x_1, \dots, x_n) \\
-u^{(j+1)} &:= \zeta_{n-j}\left(M_{y_1\dots y_j} u^{(j)}\right) \\
-y_{j+1} &:= \pi_{n-j} \left(M_{y_1\dots y\_j} u^{(j)}\right) \\
+u^{(j)} &:= \zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right) \\
+y_{j} &:= \pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right) \\
+\end{align*}
+```
+
+We want to prove by induction that $`u^{(j)} \in \mathfrak{A}_{y_1 \dots y_s}^{(j)}`$ for all $j$. Take $j = s$ as base case, and descent all the way to $j = 1$.
+
+For the base case $j=s$, notice that by construction $`\mathfrak{A}_{y_1 \dots y_s}^{(s)} := \mathfrak{S}_{n-s}`$. On the other hand, $u^{(s)}$ is defined inductively from $u^{(0)}$, and at each step we apply a $\zeta_{n-j+1}$ which sets the $(n-j+1)$-th bit to $0$. This bit is not touched by any subsequent application of the matrices $`\left(M_y\right)_{y \in \mathbb{Z}_2^{< s}}`$ because of how they are defined. This means that all the bits from $n-s+1$ to $n$ in $u^{(0)}$ are $0$, and so $u^{(0)}$ is in $\mathfrak{S}_{n-s}$, as we wanted.
+
+As for the inductive case, just consider:
+
+```math
+\begin{align*}
+\mathfrak{A}_{y_1 \dots y_s}^{(j-1)} &:=
+M_{y_1...y_{j-1}}^{-1} \left(
+\mathfrak{A}_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
+\right)\\
+u^{(j)} &:= \zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right) \\
+y_{j} &:= \pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right) \\
+\end{align*}
+```
+
+By inductive hypothesis, $u^{(j)} \in \mathfrak{A}_{y_1 \dots y_s}^{(j)}$, and so we can evaluate $\mathfrak{A}_{y_1 \dots y_s}^{(j-1)}$ on $u^{(j)}$:
+
+```math
+\begin{align*}
+M_{y_1...y_{j-1}}^{-1} \left(
+u^{(j)} + y_{j}\delta_{n - j +1}\right) &= M_{y_1...y_{j-1}}^{-1} \left(
+\zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right) + \pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)\\
+&= M_{y_1...y_{j-1}}^{-1} \left(
+\zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\right)  + M_{y_1...y_{j-1}}^{-1} \left(\pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)
+\end{align*}
+```
+ 
+Now notice that $\zeta_{n-j+1}$ operates only on bit $n-j+1$, which is left untouched by $`M_{y_1...y_{j-1}}^{-1}`$. A similar consideration holds for $\pi_{n-j+1}$ and $`M_{y_1...y_{j-1}}^{-1}`$. So we can write:
+
+```math
+\begin{align*}
+M_{y_1...y_{j-1}}^{-1} \left(
+\zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\right) &+ M_{y_1...y_{j-1}}^{-1} \left(\pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)\\
+&=
+\zeta_{n-j+1} \left( M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\right) + \pi_{n-j+1} \left(\left(M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)\\
+&=
+\zeta_{n-j+1} \left(u^{(j-1)}\right) + \pi_{n-j+1} \left(M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\delta_{n - j +1}\right)\\
+&=
+\zeta_{n-j+1} \left(u^{(j-1)}\right) + \pi_{n-j+1} \left( u^{(j-1)}\right)\delta_{n - j +1}\\
+&=
+u^{(j-1)}
 \end{align*}
 ```
