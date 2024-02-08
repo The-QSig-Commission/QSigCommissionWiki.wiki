@@ -233,3 +233,10 @@ To satisfy the following properties:
 Property 2 holds naturally by the definition of $h^{\perp}$, which is spelled out in the [dedicated section](#the-complement-hash-function-proper).
 
 As for property 1, consider a bitstring $x_1 \dots x_n$. TODO
+
+
+### Cryptographic properties
+
+These need to be verified, but it is not difficult to see that if an attacker knows the matrices $`\left(M_y\right)_{y \in \mathbb{Z}_2^{< s}}`$, then he can compute the corresponding ordered partition $`\left( \mathfrak{A}_{y} \right)_{y \in \mathbb{Z}_2^{s}}`$ and hence $h^{\perp}$, from which it is possible to find arbitrary preimages.
+
+To ensure collusion-resistance then, it is important to implement $h$ and $h^{\perp}$ in an obfuscated way. This is the subject of current research.
