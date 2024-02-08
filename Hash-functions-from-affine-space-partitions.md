@@ -82,8 +82,7 @@ as follows:
 - For each $1 \leq j < s$, fix two random invertible matrices $`m_{j,0}, m_{j,1} \in GL(n, \mathbb{Z}_2)`$ such that $m_{j,b}$ acts trivially on the last $j$ bits:
 
 ```math
-m_{j,b} = \left(\begin{array}{c|c} \hat{m}_{j,b} & 0\\
-\hline 0 & \mathbb{1}_{j} 
+m_{j,b} = \left(\begin{array}{c|c} \hat{m}_{j,b} & 0\\ \hline 0 & \mathbb{1}_{j} 
 \end{array}\right)
 ```
 
