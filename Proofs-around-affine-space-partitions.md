@@ -164,13 +164,13 @@ By inductive hypothesis, $`u^{(j)} \in \mathfrak{A}_{y_1 \dots y_s}^{(j)}`$, and
 ```math
 \begin{align*}
 M_{y_1...y_{j-1}}^{-1} \left(
-u^{(j)} + y_{j}\delta_{n - j +1}\right) &= M_{y_1...y_{j-1}}^{-1} \left(
-\zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right) + \pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)\\
+u^{(j)} + y_{j}\delta_{n - j +1}\right) &= M_{y_1...y_{j-1}}^{-1} u^{(j)} + M_{y_1...y_{j-1}}^{-1} \left(y_{j}\delta_{n - j +1}\right)\\
 &= M_{y_1...y_{j-1}}^{-1} \left(
-\zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\right)  + M_{y_1...y_{j-1}}^{-1} \left(\pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)
+\zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\right)\\
+& \qquad + M_{y_1...y_{j-1}}^{-1} \left(\pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)
 \end{align*}
 ```
- 
+
 Now notice that $\zeta_{n-j+1}$ operates only on bit $n-j+1$, which is left untouched by $`M_{y_1...y_{j-1}}^{-1}`$. A similar consideration holds for $\pi_{n-j+1}$ and $`M_{y_1...y_{j-1}}^{-1}`$. So we can write:
 
 ```math
@@ -178,7 +178,8 @@ Now notice that $\zeta_{n-j+1}$ operates only on bit $n-j+1$, which is left unto
 M_{y_1...y_{j-1}}^{-1} \left(
 \zeta_{n-j+1}\left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\right) &+ M_{y_1...y_{j-1}}^{-1} \left(\pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)\\
 &=
-\zeta_{n-j+1} \left( M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\right) + \pi_{n-j+1} \left(\left(M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)\\
+\zeta_{n-j+1} \left( M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\\
+& \qquad + \pi_{n-j+1} \left(\left(M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\right)\delta_{n - j +1}\right)\\
 &=
 \zeta_{n-j+1} \left(u^{(j-1)}\right) + \pi_{n-j+1} \left(M_{y_1...y_{j-1}}^{-1} M_{y_1\dots y_{j-1}} u^{(j-1)}\delta_{n - j +1}\right)\\
 &=
