@@ -205,7 +205,7 @@ x_1 \\ \vdots \\ x_n
 
 This section can be skipped if you are not interested in the matematical details. 
 
-Above, we defined the partition $\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}$ inductively. Given a bitstring $y_1 \dots y_s$, the corresponding $\mathfrak{A}_{y_1 \dots y_s}$ is computed, for $i=s,...,1$, as:
+Above, we defined the partition $`\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}`$ inductively. Given a bitstring $y_1 \dots y_s$, the corresponding $\mathfrak{A}_{y_1 \dots y_s}$ is computed, for $i=s,...,1$, as:
 
 ```math
 \begin{align*}
