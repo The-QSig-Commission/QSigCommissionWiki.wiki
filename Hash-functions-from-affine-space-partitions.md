@@ -1,4 +1,4 @@
-Here, we highlight a procedure to build an [[equivocal hash function]] using affine partitions. At the moment, this construction is not explicitly reported in the literature available.
+Here, we highlight a procedure to build an [[equivocal hash function | hash function#equivocal hash function]] using affine partitions. At the moment, this construction is not explicitly reported in the literature available.
 
 ## Rough idea
 
