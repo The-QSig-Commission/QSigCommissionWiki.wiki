@@ -171,7 +171,7 @@ is defined by a function mapping each $`y_1 \dots y_s \mapsto \mathfrak{A}_{y_1 
 \begin{align*}
 \mathfrak{A}_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}_{n-s}\\
 \mathfrak{A}_{y_1 \dots y_s}^{(j-1)} &:=
-M\_{y_1...y_{j-1}}^{-1} \left(
+M_{y_1...y_{j-1}}^{-1} \left(
 \mathfrak{A}\_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
 \right)\\
 \mathfrak{A}_{y_1 \dots y_s} &:= \mathfrak{A}_{y_1 \dots y_s}^{(0)}
