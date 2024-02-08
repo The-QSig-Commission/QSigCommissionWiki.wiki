@@ -188,3 +188,8 @@ M_{y_1...y_{j-1}}^{-1} \left(
 u^{(j-1)}
 \end{align*}
 ```
+Hence $`u^{(j-1)} \in \mathfrak{A}_{y_1 \dots y_s}^{(j-1)}`$. This concludes the proof by observing that, for $j=1$, 
+
+```math
+x_1 \dots x_n = u^{(0)} \in \mathfrak{A}_{y_1 \dots y_s}^{(0)} = \mathfrak{A}_{y_1 \dots y_s}.
+```
