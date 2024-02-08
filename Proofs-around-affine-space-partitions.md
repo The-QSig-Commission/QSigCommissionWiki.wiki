@@ -159,7 +159,7 @@ y_{j} &:= \pi_{n-j+1} \left(M_{y_1\dots y_{j-1}} u^{(j-1)}\right) \\
 \end{align*}
 ```
 
-By inductive hypothesis, $u^{(j)} \in \mathfrak{A}_{y_1 \dots y_s}^{(j)}$, and so we can evaluate $\mathfrak{A}_{y_1 \dots y_s}^{(j-1)}$ on $u^{(j)}$:
+By inductive hypothesis, $`u^{(j)} \in \mathfrak{A}_{y_1 \dots y_s}^{(j)}`$, and so we can evaluate $`\mathfrak{A}_{y_1 \dots y_s}^{(j-1)}`$ on $u^{(j)}$:
 
 ```math
 \begin{align*}
