@@ -61,7 +61,11 @@ $$x_{j+1} = (x^{j+1}\_1, \dots, x^{j+1}\_{n-j}, \underbrace{0 \dots, 0}\_{j})$$
 $$x^1_n \dots x^s_{n-s}$$
 This is our hash, $h(x_0)$.
 
-Basically, this is the same of taking the last $s$ bits of our input, but at each step we scramble the input before reading the relevant bit. As the way we scramble depends on the input itself, it should be difficult to compute preimages.
+Basically, this is the same of taking the last $s$ bits of our input, but at each step we scramble the input before reading the relevant bit, as we see in the following depiction:
+
+![Graphical depiction of the hash function](./OrderedAffinePartition.png)
+
+As the way we scramble depends on the input itself, it should be difficult to compute preimages.
 
 
 ## Construction in detail
