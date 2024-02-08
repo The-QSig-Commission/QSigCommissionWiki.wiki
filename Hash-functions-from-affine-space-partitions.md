@@ -288,17 +288,17 @@ Hence $`M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}`$ can be split into two su
 \end{align*}
 ```
 
-The first component is $\mathcal{A}_{y_1...y_j,0}^{(j+1)}$, which by  hypothesis is a partition of $\mathfrak{S}_{n-(j+1)}$. The second component contains just every affine subspace in $\mathcal{A}_{y_1...y_j,0}^{(j+1)}$ shifted by the vector $\delta_{n-j}$. As such, it spans $\mathfrak{S}_{n-(j+1)} + \delta_{n-j}$.
+The first component is $`\mathcal{A}_{y_1...y_j,0}^{(j+1)}`$, which by  hypothesis is a partition of $`\mathfrak{S}_{n-(j+1)}`$. The second component contains just every affine subspace in $`\mathcal{A}_{y_1...y_j,0}^{(j+1)}`$ shifted by the vector $\delta_{n-j}$. As such, it spans $`\mathfrak{S}_{n-(j+1)} + \delta_{n-j}`$.
 
-Notice that by definition $\mathfrak{S}_{n-(j+1)}$ is the affine subspace spanning only the first $n-(j+1)$ components of $\mathbb{Z}_2^n$. Hence, $\mathfrak{S}_{n-(j+1)}$ and $\mathfrak{S}_{n-(j+1)} + \delta_{n-j}$ are parallel affine subspaces, and so they are disjoint. Moreover, since our base field is $\mathbb{Z}_2$, the union 
+Notice that by definition $`\mathfrak{S}_{n-(j+1)}`$ is the affine subspace spanning only the first $n-(j+1)$ components of $`\mathbb{Z}_2^n`$. Hence, $`\mathfrak{S}_{n-(j+1)}`$ and $`\mathfrak{S}_{n-(j+1)} + \delta_{n-j}`$ are parallel affine subspaces, and so they are disjoint. Moreover, since our base field is $\mathbb{Z}_2$, the union 
 
 ```math
 \mathfrak{S}_{n-(j+1)} \sqcup \left(\mathfrak{S}_{n-(j+1)} + \delta_{n-j}\right)
 ```
 
-spans the whole $\mathfrak{S}_{n-j}$. This proves that $M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}$ is a partition of  $\mathfrak{S}_{n-j}$. 
+spans the whole $`\mathfrak{S}_{n-j}`$. This proves that $`M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}`$ is a partition of  $`\mathfrak{S}_{n-j}`$. 
 
-Since $M_{y_1...y_{j}}$ is invertible and acts only on the first $n-j$ components of its input. Moreover is bijective, and so sends every vector in $\mathfrak{S}_{n-j}$ to a vector in $\mathfrak{S}_{n-j}$. This means that multiplying every element of a partition of $\mathfrak{S}_{n-j}$ by $M^{-1}_{y_1...y_{j}}$ gives back a partition of $\mathfrak{S}_{n-j}$.
+Since $M_{y_1...y_{j}}$ is invertible and acts only on the first $n-j$ components of its input. Moreover is bijective, and so sends every vector in $`\mathfrak{S}_{n-j}`$ to a vector in $`\mathfrak{S}_{n-j}`$. This means that multiplying every element of a partition of $`\mathfrak{S}_{n-j}`$ by $`M^{-1}_{y_1...y_{j}}`$ gives back a partition of $`\mathfrak{S}_{n-j}`$.
 
-Hence $\mathcal{A}_{y_1...y_j}^{(j)}$, which can be obtained by multiplying every element of the partition $M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}$ by $M^{-1}_{y_1...y_{j}}$,
-is a partition of $\mathfrak{S}_{n-j}$. This concludes the proof.
+Hence $`\mathcal{A}_{y_1...y_j}^{(j)}`$, which can be obtained by multiplying every element of the partition $`M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}`$ by $`M^{-1}_{y_1...y_{j}}`$,
+is a partition of $`\mathfrak{S}_{n-j}`$. This concludes the proof.
