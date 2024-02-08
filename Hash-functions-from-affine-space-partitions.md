@@ -1,4 +1,4 @@
-Here, we highlight a procedure to build a hash function using affine partitions. At the moment, this construction is not explicitly reported in the literature available.
+Here, we highlight a procedure to build an [[equivocal hash function]] using affine partitions. At the moment, this construction is not explicitly reported in the literature available.
 
 ## Rough idea
 
@@ -204,3 +204,26 @@ x_1 \\ \vdots \\ x_n
 \sum_{j} r^j_1 x_j \\ \vdots \\ \sum_j r^j_m  x_j
 \end{array}\right)
 ```
+
+## Properties
+
+Here we investigate the properties of the equivocating hash functions we just defined.
+
+### Consistency properties
+
+Recall that we require the functions:
+
+```math
+\begin{align*}
+\mathbb{Z}_2^n &\xrightarrow{h} \mathbb{Z}_2^s\\
+\mathbb{Z}_2^n \times \mathbb{Z}_2^s &\xrightarrow{h^\perp} \mathbb{Z}_2
+\end{align*}
+```
+
+To satisfy the following properties:
+1. $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
+2. $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
+
+Property 2 holds naturally by the definition of $h^{\perp}$, which is spelled out in the [dedicated section](#the-complement-hash-function-proper).
+
+As for property 1, consider a bitstring $x_1 \dots x_n$. TODO
