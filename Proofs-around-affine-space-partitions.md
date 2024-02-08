@@ -7,7 +7,7 @@ We defined the partition $`\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}`
 \begin{align*}
 \mathfrak{A}_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}_{n-s}\\
 
-\mathfrak{A}_{y_1 \dots y_s}^{(i-1)} &:=
+\mathfrak{A}_{y_1 \dots y_s}^{(j-1)} &:=
 M_{y_1...y_{j-1}}^{-1} \left(
 \mathfrak{A}_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
 \right)\\
@@ -98,3 +98,26 @@ Since $M_{y_1...y_{j}}$ is bijective and acts only on the first $n-j$ components
 
 Hence $`\mathcal{A}_{y_1...y_j}^{(j)}`$, which can be obtained by multiplying every element of the partition $`M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}`$ by $`M^{-1}_{y_1...y_{j}}`$,
 is a partition of $`\mathfrak{S}_{n-j}`$. This concludes the proof.
+
+
+
+### Other proof
+
+```math
+\begin{align*}
+\mathfrak{A}_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}_{n-s}\\
+\mathfrak{A}_{y_1 \dots y_s}^{(j-1)} &:=
+M_{y_1...y_{j-1}}^{-1} \left(
+\mathfrak{A}_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
+\right)\\
+\mathfrak{A}_{y_1 \dots y_s} &:= \mathfrak{A}_{y_1 \dots y_s}^{(0)}
+\end{align*}
+```
+
+```math
+\begin{align*}
+u^{(0)} &:= (x_1, \dots, x_n) \\
+u^{(j+1)} &:= \zeta_{n-j}\left(M_{y_1\dots y_j} u^{(j)}\right) \\
+y_{j+1} &:= \pi_{n-j} \left(M_{y_1\dots y\_j} u^{(j)}\right) \\
+\end{align*}
+```
