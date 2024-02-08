@@ -183,24 +183,23 @@ $$
 
 Above, $A_{ y_1 \dots y_s} x$ is matrix-vector multiplication, and we are checking that the result is the zero vector. This is equivalent to the inner product of the vector $(x_1, \dots, x_n)$ with each row of $A_{ y_1 \dots y_s}$ being the 0 vector, which is the statement of orthogonality of $(x_1, \dots, x_n)$ to the linear subspace spanned by the rows of $A_{ y_1 \dots y_s}$:
 
-$$
-\left(\begin{array}{c}0\\\vdots\\0\end{array}\right)
+```math
+\left(\begin{array}{c}0\\ \vdots \\ 0 \end{array}\right)
 = \left(\begin{array}{c}
 r_1 \\ \vdots \\ r_m
 \end{array}\right) x
-=
-\left(\begin{array}{cccccc}
-r_1^1 & &\dots& & r_1^n\\
-\vdots & &\ddots & & \vdots\\
-r_m^1 & &\dots& & r_m^n\\
+= \left(\begin{array}{cccccc}
+r_1^1 & & \dots & & r_1^n \\
+\vdots & & \ddots & & \vdots \\
+r_m^1 & & \dots & & r_m^n \\
 \end{array}\right)
 \left(\begin{array}{c}
 x_1 \\ \vdots \\ x_n
 \end{array}\right)
 = \left(\begin{array}{c}
-\sum_j^n r^j_1 x_j \\ \vdots \\ \sum_j^n r^j_m  x_j
+\sum_{j} r^j_1 x_j \\ \vdots \\ \sum_j r^j_m  x_j
 \end{array}\right)
-$$
+```
 
 #### Proof that $\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}$ defines a partition
 
@@ -208,7 +207,7 @@ This section can be skipped if you are not interested in the matematical details
 
 Above, we defined the partition $\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}$ inductively. Given a bitstring $y_1 \dots y_s$, the corresponding $\mathfrak{A}_{y_1 \dots y_s}$ is computed, for $i=s,...,1$, as:
 
-$$
+```math
 \begin{align*}
 \mathfrak{A}_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}_{n-s}\\
 
@@ -218,16 +217,16 @@ M_{y_1...y_{j-1}}^{-1} \left(
 \right)\\
 \mathfrak{A}_{y_1 \dots y_s} &:= \mathfrak{A}_{y_1 \dots y_s}^{(0)}
 \end{align*}
-$$
+```
 
 We prove by induction on $j=s,...,0$ that the set 
 
-$$
+```math
 \mathcal{A}_{y_1...y_j}^{(j)} := \left\{
 \mathfrak{A}_{y_1 \dots y_s}^{(j)} \;\middle|\;
 y_{j+1}...y_{s} \in \mathbb{Z}_2^{s-j}
 \right\}
-$$
+```
 
 formed by the affine subspaces $\mathfrak{A}_{y_1 \dots y_s}^{(j)}$ with the first $y_1...y_j$ fixed is a partition of the subspace 
 $\mathfrak{S}_{n-j}$
@@ -243,55 +242,57 @@ And $\mathfrak{S}_{n-s}$ is trivially a partition of itself.
 
 For the inductive case $s > j \geq 0$, fix $y_1 \dots y_j$ and consider 
 
-$$
+```math
 \mathcal{A}_{y_1...y_j}^{(j)} := \left\{
 \mathfrak{A}_{y_1 \dots y_s}^{(j)} \;\middle|\;
 y_{j+1}...y_{s} \in \mathbb{Z}_2^{s-j}
 \right\}
-$$
+```
 
 We need to prove that this is a partition of the subspace $\mathfrak{S}_{n-j}$.
 
 Let's apply a rotation of $M_{y_1...y_{j}}$ to all subspaces of $\mathcal{A}_{y_1...y_j}^{(j)}$:
 
-$$
+```math
 M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)} := \left\{
 M_{y_1...y_{j}}\mathfrak{A}_{y_1...y_{s}}^{(j)} \;\middle|\;
 y_{j+1}...y_{s} \in \mathbb{Z}_2^{s-j}
 \right\}
-$$
+```
 
 $\mathfrak{A}_{y_1...y_{s}}^{(j)}$ is defined inductively, and expanding the definition we have:
 
-$$
+```math
 M_{y_1...y_{j}}\mathfrak{A}_{y_1...y_{s}}^{(j)} =
 M_{y_1...y_{j}} \left( M^{-1}_{y_1...y_{j}} \left( \mathfrak{A}_{y_1...y_{s}}^{(j+1)} + y_{j+1}\delta_{n-j}\right) \right) = \mathfrak{A}_{y_1...y_{s}}^{(j+1)} + y_{j+1}\delta_{n-j}.
-$$
+```
 
 And so:
 
-$$
+```math
 M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)} := \left\{
 \mathfrak{A}_{y_1...y_{s}}^{(j+1)} + y_{j+1}\delta_{n-j} \;\middle|\;
 y_{j+1}...y_{s} \in \mathbb{Z}_2^{s-j}
 \right\}
-$$
+```
 
 Hence $M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}$ can be split into two subsets, based on the value of $y_{j+1}$:
 
-$$
+```math
 \begin{align*}
 \left\{\mathfrak{A}_{y_1...y_{s}}^{(j+1)}\,\middle|\,y_{j+1}=0, y_{j+2}...y_{s} \in \mathbb{Z}_2^{s-(j+1)} \right\}
 \\
 \left\{\mathfrak{A}_{y_1...y_{s}}^{(j+1)}+ \delta_{n-j} \,\middle|\,y_{j+1}=1,  y_{j+2}...y_{s} \in \mathbb{Z}_2^{s-(j+1)}\right\}
 \end{align*}
-$$
+```
 
 The first component is $\mathcal{A}_{y_1...y_j,0}^{(j+1)}$, which by  hypothesis is a partition of $\mathfrak{S}_{n-(j+1)}$. The second component contains just every affine subspace in $\mathcal{A}_{y_1...y_j,0}^{(j+1)}$ shifted by the vector $\delta_{n-j}$. As such, it spans $\mathfrak{S}_{n-(j+1)} + \delta_{n-j}$.
 
 Notice that by definition $\mathfrak{S}_{n-(j+1)}$ is the affine subspace spanning only the first $n-(j+1)$ components of $\mathbb{Z}_2^n$. Hence, $\mathfrak{S}_{n-(j+1)}$ and $\mathfrak{S}_{n-(j+1)} + \delta_{n-j}$ are parallel affine subspaces, and so they are disjoint. Moreover, since our base field is $\mathbb{Z}_2$, the union 
 
-$$\mathfrak{S}_{n-(j+1)} \sqcup \left(\mathfrak{S}_{n-(j+1)} + \delta_{n-j}\right)$$
+```math
+\mathfrak{S}_{n-(j+1)} \sqcup \left(\mathfrak{S}_{n-(j+1)} + \delta_{n-j}\right)
+```
 
 spans the whole $\mathfrak{S}_{n-j}$. This proves that $M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}$ is a partition of  $\mathfrak{S}_{n-j}$. 
 
