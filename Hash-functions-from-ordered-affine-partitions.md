@@ -178,7 +178,7 @@ M_{y_1...y_{j-1}}^{-1} \left(
 \end{align*}
 ```
 
-It remains to check that $`\left( \mathfrak{A}_{y} \right)_{y \in \mathbb{Z}_2^{s}}`$ is indeed an ordered affine partition. Check the [[dedicated page | proofs around affine space partitions]] for details.
+It remains to check that $`\left( \mathfrak{A}_{y} \right)_{y \in \mathbb{Z}_2^{s}}`$ is indeed an ordered affine partition. See [[here | proofs around affine space partitions#proof that our procedure defines a valid partition]] for details.
 
 #### The complement hash function proper
 
@@ -230,9 +230,7 @@ To satisfy the following properties:
 1. $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_s$.
 2. $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_s$.
 
-Property 2 holds naturally by the definition of $h^{\perp}$, which is spelled out in the [dedicated section](#the-complement-hash-function-proper).
-
-As for property 1, see [[here | Proofs around affine space partitions#proof of property 1 of the hash function]].
+Property 2 holds naturally by the definition of $h^{\perp}$, which is spelled out in the [dedicated section](#the-complement-hash-function-proper). As for the proof of property 1, see [[here | Proofs around affine space partitions#proof of property 1 of the hash function]].
 
 
 ### Cryptographic properties
