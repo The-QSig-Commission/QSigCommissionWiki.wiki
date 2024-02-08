@@ -39,7 +39,6 @@ $$\frac{1}{\sqrt{|Y|}} \sum_{x | h(x) = y}|x\rangle |y \rangle$$
 - $\mathcal{Equiv}(sk, b) : x$ will amount to perform [[Grover search algorithm]] on our secret key sk, and then measuring to find a preimage $x$ that satisfies the predicate $p$. $h^{\perp}(-,y)$ is the main ingredient to build the quantum oracle that makes this search possible. See [[quantum 1‐shot signatures]] for further details.
 
 There is a very simple case of hash function that we can consider: We can set $h$ to be the function that returns the last $s$ bits of our input.
-
 This would generate a valid ordered partition and we could easily define $h^\perp$ too, but it wouldn't be a 'real' hash function. As always, we want to 'scramble' the vector first, so that:
 - Mapping a vector $x$ to the subspace number $x$ is in should be easy;
 - Given a subspace number $y$, computing which vectors $x$ are in it should be hard (collision resistance).
