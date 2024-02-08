@@ -201,7 +201,7 @@ x_1 \\ \vdots \\ x_n
 \end{array}\right)
 ```
 
-#### Proof that $\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}$ defines a partition
+#### Proof that $`\left(\mathfrak{A}_y\right)_{y \in \mathbb{Z}_2^{s}}`$ defines a partition
 
 This section can be skipped if you are not interested in the matematical details. 
 
@@ -228,17 +228,19 @@ y_{j+1}...y_{s} \in \mathbb{Z}_2^{s-j}
 \right\}
 ```
 
-formed by the affine subspaces $\mathfrak{A}_{y_1 \dots y_s}^{(j)}$ with the first $y_1...y_j$ fixed is a partition of the subspace 
-$\mathfrak{S}_{n-j}$
+formed by the affine subspaces $`\mathfrak{A}_{y_1 \dots y_s}^{(j)}`$ with the first $y_1...y_j$ fixed is a partition of the subspace 
+$`\mathfrak{S}_{n-j}`$
 for any choice of $y_1 \dots y_j$.
 
-The terminal case $j=0$ then implies that the set $\mathcal{A}_\varepsilon^{(0)}$ formed by the affine subspaces $\mathfrak{A}_{y_1 \dots y_s}$ for all ${y_1 \dots y_s} \in \mathbb{Z}_2^{s}$ is a partition of $\mathfrak{S}_{n} = \mathbb{Z}_2^n$. The proof proceeds as follows.
+The terminal case $j=0$ then implies that the set $`\mathcal{A}_\varepsilon^{(0)}`$ formed by the affine subspaces $`\mathfrak{A}_{y_1 \dots y_s}`$ for all $`{y_1 \dots y_s} \in \mathbb{Z}_2^{s}`$ is a partition of $`\mathfrak{S}_{n} = \mathbb{Z}_2^n`$. The proof proceeds as follows.
 
 For the base case $j=s$, fix $y_1 \dots y_s$. Then by definition
 
-$$\mathcal{A}_{y_1...y_{s}}^{(s)} = \left\{\mathfrak{U}^{(s)}_{y_1...y_{s}}\right\} = \left\{\mathfrak{S}_{n-s}\right\}$$ 
+```math
+\mathcal{A}_{y_1...y_{s}}^{(s)} = \left\{\mathfrak{U}^{(s)}_{y_1...y_{s}}\right\} = \left\{\mathfrak{S}_{n-s}\right\}
+```
 
-And $\mathfrak{S}_{n-s}$ is trivially a partition of itself.
+And $`\mathfrak{S}_{n-s}`$ is trivially a partition of itself.
 
 For the inductive case $s > j \geq 0$, fix $y_1 \dots y_j$ and consider 
 
