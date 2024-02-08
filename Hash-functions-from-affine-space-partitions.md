@@ -29,14 +29,14 @@ With the following properties:
 - $h(x_1 \dots x_n) = y_1 \dots y_s$ if and only if the vector with coordinates $(x_1, \dots, x_n)$ is in the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
 - $h^{\perp}(x_1 \dots x_n, y_1 \dots y_s) = 1$ if and only if the vector $(x_1, \dots, x_n)$ is in the orthogonal complement of the affine subspace corresponding to the bitstring $y_1 \dots y_n$.
 
-From this properties, we see that $h$ is the 'hashing function' which returns the subspace number a vector is mapped in. $h^{\perp}$ is what allows us to equivocate: It takes a vector $x$ and a subspace number $y$, and tells us if $x$ is in a subspace orthogonal to the one with number $y$. This orthogonality test is what we need to turn our construction into an honest [[equivocal hash function | hash function#equivocal hash function]]: Indeed:
+From this properties, we see that $h$ is the 'hashing function' which returns the subspace number a vector is mapped in. $h^{\perp}$ is what allows us to equivocate: It takes a vector $x$ and a subspace number $y$, and tells us if $x$ is in a subspace orthogonal to the one with number $y$. This orthogonality test is what we need to turn our construction into an honest [[equivocal hash function | hash function#equivocal hash function]]. Indeed:
 
 - $\mathcal{Gen}(\mathtt{crs}) : (h, sk, p)$ 
 Will be defined by just uniformly entangling all inputs, applying the unitary corresponding to $h$, and then measuring on the output register obtaining:
 $$\frac{1}{\sqrt{|Y|}} \sum_{x | h(x) = y}|x\rangle |y \rangle$$
   here, the state above will be the secret key $sk$, whereas $p$ can be any predicate on the domain of $h$.
 - $\mathcal{Eval}(\mathtt{crs}, x) : h$ is $h$ itself.
-- $\mathcal{Equiv}(sk, b) : x$ will amount to perform [[Grover search algorithm]] on our secret key sk. $h^{\perp}(-,y)$ will be turned into the quantum oracle making this search possible, see [[quantum 1‐shot signatures]] for further details.
+- $\mathcal{Equiv}(sk, b) : x$ will amount to perform [[Grover search algorithm]] on our secret key sk, and then measuring to find a preimage $x$ that satisfies the predicate $p$. $h^{\perp}(-,y)$ is the main ingredient to build the quantum oracle that makes this search possible. See [[quantum 1‐shot signatures]] for further details.
 
 There is a very simple case of hash function that we can consider: We can set $h$ to be the function that returns the last $s$ bits of our input.
 
