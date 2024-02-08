@@ -119,8 +119,8 @@ Define the hash function $`\mathbb{Z}_2^n \xrightarrow{h} \mathbb{Z}_2^s`$ by co
 ```math
 \begin{align*}
 u^{(0)} &:= (x_1, \dots, x_n) \\
-u^{(j+1)} &:= \zeta\_{n-j}\left(M_{y\_1\dots y\_j} u^{(j)}\right) \\
-y_{j+1} &:= \pi\_{n-j} \left(M_{y\_1\dots y\_j} u^{(j)}\right) \\
+u^{(j+1)} &:= \zeta_{n-j}\left(M_{y_1\dots y_j} u^{(j)}\right) \\
+y_{j+1} &:= \pi_{n-j} \left(M_{y_1\dots y\_j} u^{(j)}\right) \\
 \end{align*}
 ```
 
