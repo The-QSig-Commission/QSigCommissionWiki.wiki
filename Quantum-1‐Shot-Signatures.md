@@ -154,3 +154,26 @@ The candidate hash function for the job is built on top of affine partition sche
 
 <b id="AGKZ">[AGKZ]:</b> [Amos, Georgiou, Kiayias, Zhandry - One-shot Signatures and Applications to Hybrid
 Quantum/Classical Authentication](https://eprint.iacr.org/2020/107)
+
+
+
+### Other proof
+
+```math
+\begin{align*}
+\mathfrak{A}_{y_1 \dots y_s}^{(s)} &:= \mathfrak{S}_{n-s}\\
+\mathfrak{A}_{y_1 \dots y_s}^{(j-1)} &:=
+M_{y_1...y_{j-1}}^{-1} \left(
+\mathfrak{A}_{y_1 \dots y_s}^{(j)} + y_{j}\delta_{n - j +1}
+\right)\\
+\mathfrak{A}_{y_1 \dots y_s} &:= \mathfrak{A}_{y_1 \dots y_s}^{(0)}
+\end{align*}
+```
+
+```math
+\begin{align*}
+u^{(0)} &:= (x_1, \dots, x_n) \\
+u^{(j+1)} &:= \zeta_{n-j}\left(M_{y_1\dots y_j} u^{(j)}\right) \\
+y_{j+1} &:= \pi_{n-j} \left(M_{y_1\dots y\_j} u^{(j)}\right) \\
+\end{align*}
+```
