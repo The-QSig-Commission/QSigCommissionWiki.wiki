@@ -262,7 +262,7 @@ y_{j+1}...y_{s} \in \mathbb{Z}_2^{s-j}
 \right\}
 ```
 
-$\mathfrak{A}_{y_1...y_{s}}^{(j)}$ is defined inductively, and expanding the definition we have:
+$`\mathfrak{A}_{y_1...y_{s}}^{(j)}`$ is defined inductively, and expanding the definition we have:
 
 ```math
 M_{y_1...y_{j}}\mathfrak{A}_{y_1...y_{s}}^{(j)} =
@@ -278,7 +278,7 @@ y_{j+1}...y_{s} \in \mathbb{Z}_2^{s-j}
 \right\}
 ```
 
-Hence $M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}$ can be split into two subsets, based on the value of $y_{j+1}$:
+Hence $`M_{y_1...y_{j}} \mathcal{A}_{y_1...y_j}^{(j)}`$ can be split into two subsets, based on the value of $y_{j+1}$:
 
 ```math
 \begin{align*}
